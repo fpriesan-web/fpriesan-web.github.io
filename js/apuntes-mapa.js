@@ -23,7 +23,8 @@ window.MAPA_APUNTES = [
         { slug: 'test-chipset', tipo: 'Test', titulo: 'Test de repaso' }
       ] },
       { slug: 'tema-5', num: 5, titulo: 'Componentes internos del PC', materiales: [
-        { slug: 'componentes-internos', tipo: 'Apuntes', titulo: 'Componentes internos de un ordenador' }
+        { slug: 'componentes-internos', tipo: 'Apuntes', titulo: 'Componentes internos de un ordenador' },
+        { slug: 'test-componentes-internos', tipo: 'Test', titulo: 'Test de repaso' }
       ] }
     ]
   },
