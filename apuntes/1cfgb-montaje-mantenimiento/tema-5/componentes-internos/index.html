@@ -1,0 +1,1740 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes internos de un ordenador · Apuntes de clase</title>
+  <meta name="description" content="Tema 5 de 1º CFGB: componentes internos del ordenador. Tarjetas de expansión (gráfica, sonido, red), almacenamiento (HDD, SSD), fuente de alimentación, refrigeración, la caja y el chip TPM.">
+  <link rel="stylesheet" href="/css/estilo.css?v=8">
+  <script src="/js/tema.js?v=1"></script>
+  <script src="/js/apuntes-mapa.js?v=11" defer></script>
+  <script src="/js/navegacion.js?v=1" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="/">Apuntes de clase</a>
+      <nav>
+        <a href="/#apuntes">Apuntes</a>
+        <a href="/recursos/">Recursos didácticos</a>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor guia">
+    <p class="miga"><a href="/">Inicio</a> / <a href="/apuntes/1cfgb-montaje-mantenimiento/">Montaje y mantenimiento de sistemas y componentes informáticos</a> / <a href="/apuntes/1cfgb-montaje-mantenimiento/tema-5/">Tema 5</a></p>
+    <span class="etiqueta">Material didáctico · Tema 5</span>
+    <h1>Componentes internos de un ordenador</h1>
+    <p class="descargas"><a class="boton-descarga" href="Componentes_internos_del_PC.pptx" download>Descargar la presentación (PowerPoint, 3,3 MB)</a></p>
+    <div class="nota">
+      <p><strong>En este tema aprenderás</strong></p>
+      <ul>
+        <li><strong>Tarjetas de expansión:</strong> la ranura PCI Express y las tarjetas gráfica, de sonido y de red.</li>
+        <li><strong>Almacenamiento:</strong> el disco duro, el SSD y las unidades ópticas.</li>
+        <li><strong>Fuente de alimentación:</strong> cómo convierte la corriente y cómo se elige.</li>
+        <li><strong>Refrigeración:</strong> pasta térmica, disipadores, ventiladores y refrigeración líquida.</li>
+        <li><strong>La caja:</strong> partes, formatos y medidas de compatibilidad.</li>
+        <li><strong>Otros componentes:</strong> el chip de seguridad TPM y otros elementos.</li>
+      </ul>
+    </div>
+    <nav class="indice" aria-label="Apartados">
+      <a href="#introduccion">Introducción</a>
+      <a href="#tarjetas-de-expansion">1. Tarjetas de expansión</a>
+      <a href="#el-almacenamiento-interno">2. El almacenamiento interno</a>
+      <a href="#la-fuente-de-alimentacion">3. La fuente de alimentación</a>
+      <a href="#la-refrigeracion">4. La refrigeración</a>
+      <a href="#la-caja">5. La caja</a>
+      <a href="#otros-componentes">6. Otros componentes</a>
+      <a href="#que-ha-cambiado">Qué ha cambiado desde el libro</a>
+      <a href="#glosario">Glosario</a>
+      <a href="#ideas-clave">Ideas clave</a>
+    </nav>
+
+    <h2 id="introduccion">Introducción</h2>
+    <h3 id="que-es-un-componente-interno">¿Qué es un componente interno?</h3>
+    <p>Un <strong>componente interno</strong> es cualquier pieza que va <strong>dentro de la caja</strong> del ordenador y que el usuario normalmente no ve ni toca. Los <strong>periféricos</strong> (teclado, ratón, monitor, impresora) van fuera.</p>
+    <p><strong>Ya los hemos estudiado</strong></p>
+    <ul>
+<li>Placa base</li>
+<li>Procesador</li>
+<li>Memoria RAM</li>
+<li>Chipset</li>
+</ul>
+    <p><strong>Los veremos más adelante</strong><br>Los <strong>conectores</strong> (SATA, M.2, alimentación, USB internos, panel frontal…) y el <strong>cableado</strong> tienen su propio tema.<br>Aquí solo se nombran cuando hace falta para entender una pieza.</p>
+    <h3 id="como-vamos-a-estudiar-cada-componente">Cómo vamos a estudiar cada componente</h3>
+    <p>Cada componente tiene su <strong>ficha</strong> con los mismos apartados, siempre en el mismo orden.</p>
+    <p><strong>1. Qué es</strong><br>Definición y dónde se encuentra dentro del ordenador.</p>
+    <p><strong>2. Función</strong><br>Qué hace y cómo lo hace, paso a paso.</p>
+    <p><strong>3. Partes</strong><br>Las piezas que lo forman, sobre un esquema.</p>
+    <p><strong>4. Tipos</strong><br>Clasificación según distintos criterios: formato, tecnología, uso…</p>
+    <p><strong>5. Características</strong><br>Los datos técnicos: qué indican, en qué unidad y qué valores son normales.</p>
+    <p><strong>6. Nomenclatura</strong><br>Cómo leer el nombre comercial y la ficha técnica de un modelo real.</p>
+    <p><strong>7. Elegir y montar</strong><br>Qué comprobar al comprarlo, instalarlo y mantenerlo.</p>
+    <p><strong>Ficha resumen</strong><br>Al final de cada componente, todo en un recuadro.</p>
+    <h3 id="donde-esta-cada-componente">Dónde está cada componente</h3>
+    <figure class="figura"><img src="fig-01.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Dónde está cada componente"></figure>
+    <h2 id="tarjetas-de-expansion">1. Tarjetas de expansión</h2>
+    <p><em>La ranura PCI Express, la tarjeta gráfica, la de sonido, la de red y otras tarjetas</em></p>
+    <h3 id="tarjeta-de-expansion">Tarjeta de expansión</h3>
+    <p><em>También: tarjeta adaptadora, tarjeta PCIe</em></p>
+    <p><strong>Qué es</strong><br>Placa de circuito que se inserta en una <strong>ranura de expansión</strong> de la placa base para <strong>añadir una función</strong> al ordenador o <strong>mejorar</strong> una que ya tiene.</p>
+    <p><strong>Dónde está</strong><br>Pinchada en una <strong>ranura PCI Express</strong> de la placa base. Su soporte metálico se atornilla a la parte trasera de la caja, por donde asoman sus conectores.</p>
+    <h4>Función: ampliar el ordenador a través del bus PCI Express</h4>
+    <figure class="figura"><img src="fig-02.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: ampliar el ordenador a través del bus PCI Express"></figure>
+    <h4>Partes de una tarjeta de expansión</h4>
+    <figure class="figura"><img src="fig-03.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Partes de una tarjeta de expansión"></figure>
+    <h4>Tipos según la ranura</h4>
+    <p>Según <strong>la ranura donde se pincha (dibujo a escala)</strong></p>
+    <p><strong>Ranuras obsoletas</strong><br><strong>PCI</strong> (blanca): bus paralelo de 32 bits. Tarjetas de sonido, red y módem. <em>(Obsoleto)</em><br><strong>AGP</strong> (marrón): solo para gráficas. Desapareció hacia 2006.<br><strong>ISA</strong> (negra, muy larga): de los años 80 y 90.<br>Aparecen en el libro, pero <strong>no</strong> en las placas actuales.</p>
+    <p><strong>PCIe x1</strong><br>25 mm<br>Red, sonido, controladoras de puertos</p>
+    <p><strong>PCIe x4</strong><br>39 mm<br>Adaptadores M.2, red de 10 Gb/s, capturadoras</p>
+    <p><strong>PCIe x8</strong><br>56 mm<br>Tarjetas de servidor; algunas gráficas de entrada usan x8</p>
+    <p><strong>PCIe x16</strong><br>89 mm<br>Tarjeta gráfica<br>Una tarjeta <strong>x1 funciona en una ranura x16</strong>, pero no al revés.</p>
+    <h4>Tipos según la función y el tamaño</h4>
+    <p>Según <strong>su función</strong></p>
+    <p><strong>Gráfica</strong> <em>(Actual)</em><br>Genera la imagen.</p>
+    <p><strong>De sonido</strong> <em>(Poco uso)</em><br>Mejora el audio.</p>
+    <p><strong>De red</strong> <em>(Actual)</em><br>Cable o Wi-Fi.</p>
+    <p><strong>Controladora</strong> <em>(Actual)</em><br>Más puertos USB o SATA.</p>
+    <p><strong>Capturadora</strong> <em>(Actual)</em><br>Graba vídeo externo.</p>
+    <p><strong>Adaptador M.2</strong> <em>(Actual)</em><br>Más SSD NVMe.</p>
+    <p><strong>Diagnóstico (POST)</strong> <em>(Profesional)</em><br>Herramienta de taller.</p>
+    <p><strong>Módem, TV, FireWire</strong> <em>(Obsoleto)</em><br>Aparecen en el libro.</p>
+    <p>Según <strong>su altura (tamaño del soporte metálico)</strong></p>
+    <p><strong>Perfil completo</strong><br>Soporte de <strong>120 mm</strong>. Para cajas de tamaño normal (torre y semitorre).</p>
+    <p><strong>Perfil bajo (low profile)</strong><br>Soporte de <strong>80 mm</strong>. Para cajas <strong>compactas</strong> y de sobremesa. Muchas traen los dos soportes.</p>
+    <h4>Características de una tarjeta de expansión</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interfaz y versión</strong></td>
+<td>El tipo de ranura y su generación. Fija la velocidad por carril.</td>
+<td>PCIe 4.0</td>
+</tr>
+<tr>
+<td><strong>Número de carriles</strong></td>
+<td>Cuántos carriles usa. Fija el tamaño del conector.</td>
+<td>x1, x4, x16</td>
+</tr>
+<tr>
+<td><strong>Perfil</strong></td>
+<td>Altura del soporte metálico.</td>
+<td>Completo o bajo</td>
+</tr>
+<tr>
+<td><strong>Longitud y grosor</strong></td>
+<td>Si cabe en la caja y cuántas ranuras vecinas tapa.</td>
+<td>305 mm, 2,5 ranuras</td>
+</tr>
+<tr>
+<td><strong>Consumo</strong></td>
+<td>Potencia que gasta. Por encima de 75 W necesita cable de la fuente.</td>
+<td>15 W, 250 W</td>
+</tr>
+<tr>
+<td><strong>Conectores externos</strong></td>
+<td>Lo que sale por la parte trasera.</td>
+<td>HDMI, RJ45, USB</td>
+</tr>
+<tr>
+<td><strong>Sistemas compatibles</strong></td>
+<td>Para qué sistemas operativos hay controladores.</td>
+<td>Windows 11, Linux</td>
+</tr>
+</tbody>
+</table></div>
+    <h4>Características: la velocidad de cada versión de PCIe</h4>
+    <figure class="figura"><img src="fig-04.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Características: la velocidad de cada versión de PCIe"></figure>
+    <h4>Nomenclatura: cómo se nombra una ranura o una tarjeta PCIe</h4>
+    <figure class="figura"><img src="fig-05.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo se nombra una ranura o una tarjeta PCIe"></figure>
+    <h4>Elegir y montar: instalación paso a paso</h4>
+    <p><strong>1.</strong> Apagar y <strong>desenchufar</strong> el equipo. En un PC, <strong>nunca</strong> con el equipo encendido.</p>
+    <p><strong>2. Descargarse</strong> de electricidad estática (pulsera o tocar el chasis).</p>
+    <p><strong>3.</strong> Quitar la <strong>tapa de la ranura</strong> en la parte trasera de la caja.</p>
+    <p><strong>4.</strong> Insertar la tarjeta <strong>recta</strong> hasta que la pestaña de la ranura haga <strong>clic</strong>.</p>
+    <p><strong>5. Atornillar</strong> el soporte a la caja.</p>
+    <p><strong>6.</strong> Conectar la <strong>alimentación</strong> si la necesita, encender e instalar los <strong>controladores</strong> (drivers).</p>
+    <h4>Elegir y montar: qué comprobar antes</h4>
+    <p><strong>Versiones compatibles</strong><br>Una tarjeta PCIe 5.0 funciona en una ranura 4.0, pero <strong>a velocidad 4.0</strong>. Y al revés también.</p>
+    <p><strong>Carriles compartidos</strong><br>En algunas placas, usar un M.2 <strong>desactiva</strong> una ranura PCIe o la deja en x4. Lo dice el <strong>manual</strong> de la placa.</p>
+    <p><strong>Espacio en la caja</strong><br>Longitud de la tarjeta, ranuras vecinas que tapa y <strong>perfil</strong> (completo o bajo).</p>
+    <p><strong>Una sola gráfica</strong><br>SLI y CrossFire (varias gráficas para juegos) que cita el libro están <strong>abandonados</strong>.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Tarjeta de expansión</strong></p>
+      <p><strong>Qué es</strong><br>Placa que se pincha en una <strong>ranura de expansión</strong> para añadir o mejorar una función.</p>
+      <p><strong>Función</strong><br>Se comunica por el bus <strong>PCI Express</strong>: datos en serie por <strong>carriles</strong>. Más carriles, más velocidad.</p>
+      <p><strong>Partes</strong><br>PCB, chip principal, <strong>soporte metálico</strong>, conector de borde con muesca y, si gasta más de 75 W, alimentación extra.</p>
+      <p><strong>Tipos</strong><br>Por <strong>ranura</strong>: x1, x4, x8, x16 (obsoletas: PCI, AGP, ISA). Por <strong>función</strong>: gráfica, sonido, red… Por <strong>altura</strong>: perfil completo o bajo.</p>
+      <p><strong>Características</strong><br>Versión PCIe, carriles, perfil, longitud y grosor, consumo, conectores y sistemas compatibles.</p>
+      <p><strong>Nomenclatura</strong><br><strong>PCIe 5.0 x16</strong> = interfaz + versión + carriles. «x16 (x4)» = ranura física x16 con 4 carriles.</p>
+      <p><strong>Elegir y montar</strong><br>Siempre con el equipo <strong>apagado y desenchufado</strong>. Comprobar carriles compartidos y espacio. Instalar drivers.</p>
+    </div>
+    <h3 id="tarjeta-grafica">Tarjeta gráfica</h3>
+    <p><em>También: tarjeta de vídeo, tarjeta gráfica dedicada, «la gráfica»</em></p>
+    <p><strong>Qué es</strong><br>Componente que <strong>genera las imágenes</strong> que se muestran en el monitor. Su chip principal es la <strong>GPU</strong> (unidad de procesamiento gráfico).</p>
+    <p><strong>Dónde está</strong><br>Como <strong>tarjeta</strong> en la ranura <strong>PCIe x16</strong> más cercana al procesador, o <strong>integrada</strong> dentro del propio procesador. Las salidas de vídeo asoman por detrás de la caja.</p>
+    <h4>Función: cómo se forma una imagen</h4>
+    <p><strong>El procesador envía las órdenes</strong><br>Qué objetos hay que dibujar, dónde están y cómo se mueven.</p>
+    <p><strong>La GPU calcula cada píxel</strong><br>Forma, color, luz y sombra de cada punto de la imagen.</p>
+    <p><strong>La imagen se guarda en la VRAM</strong><br>La imagen terminada espera en la memoria de vídeo.</p>
+    <p><strong>La salida la envía al monitor</strong><br>Por HDMI o DisplayPort, varias decenas de veces por segundo.<br>Cada imagen es un <strong>fotograma</strong>. La fluidez se mide en <strong>FPS</strong> (fotogramas por segundo): unos <strong>30 FPS</strong> son aceptables, <strong>60 FPS</strong> se ven fluidos y en juegos competitivos se buscan <strong>144 o más</strong>.<br>Una imagen Full HD (1920 × 1080) tiene unos <strong>2 millones de píxeles</strong>.</p>
+    <h4>Función: por qué la GPU sirve para mucho más que juegos</h4>
+    <figure class="figura"><img src="fig-06.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: por qué la GPU sirve para mucho más que juegos"></figure>
+    <h4>Partes de una tarjeta gráfica</h4>
+    <figure class="figura"><img src="fig-07.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Partes de una tarjeta gráfica"></figure>
+    <h4>Tipos según dónde está la GPU</h4>
+    <p>Según <strong>dónde está la GPU</strong></p>
+    <p><strong>Integrada (iGPU)</strong><br>Va <strong>dentro del procesador</strong>. No tiene memoria propia: usa una parte de la <strong>RAM</strong>. Consume muy poco. <em>(El más común)</em><br>El monitor se conecta a la <strong>placa base</strong>.<br><strong>Uso:</strong> ofimática, Internet, vídeo, juegos sencillos.</p>
+    <p><strong>Dedicada (tarjeta)</strong><br>Tarjeta en la ranura <strong>PCIe x16</strong> con memoria propia (<strong>VRAM</strong>), disipador y ventiladores. Consume de 70 W a más de 500 W. <em>(Actual)</em><br>El monitor se conecta a la <strong>tarjeta</strong>.<br><strong>Uso:</strong> juegos, vídeo, 3D, IA.</p>
+    <p><strong>De portátil</strong><br>GPU dedicada <strong>soldada</strong> en la placa del portátil, con su VRAM. Mismo nombre que las de sobremesa, pero gasta y rinde menos. <em>(Actual)</em><br><strong>Uso:</strong> portátiles para juegos y diseño.<br>Los procesadores Intel acabados en <strong>F</strong> y algunos AMD <strong>no</strong> tienen gráfica integrada: necesitan tarjeta.</p>
+    <h4>Tipos según el fabricante: quién diseña y quién fabrica</h4>
+    <p>Según <strong>quién diseña el chip y quién fabrica la tarjeta</strong></p>
+    <p><strong>NVIDIA</strong><br>Marca: GeForce RTX</p>
+    <p><strong>AMD</strong><br>Marca: Radeon RX</p>
+    <p><strong>Intel</strong><br>Marca: Arc<br><strong>Ensambladores</strong>: compran la GPU y fabrican la tarjeta completa (placa, VRM, disipador, ventiladores).<br>ASUS, MSI, Gigabyte, Zotac, PNY, Sapphire, PowerColor, XFX, ASRock…<br>Las tarjetas fabricadas por el propio diseñador se llaman <strong>de referencia</strong> (en NVIDIA, <strong>Founders Edition</strong>). Con la misma GPU, todas rinden casi igual: cambian el <strong>disipador</strong>, el <strong>ruido</strong> y el <strong>tamaño</strong>.</p>
+    <h4>Tipos según la gama y el uso</h4>
+    <p>Según <strong>la gama (potencia) y el uso</strong></p>
+    <p><strong>Gama de entrada</strong><br>Juegos a <strong>1080p</strong> (Full HD) con calidad media. <em>(Actual)</em><br><strong>Ejemplos:</strong> RTX 5050, RTX 5060, RX 9060, Arc B570 / B580</p>
+    <p><strong>Gama media</strong><br>Juegos a <strong>1440p</strong> y edición de vídeo. <em>(Actual)</em><br><strong>Ejemplos:</strong> RTX 5060 Ti, RTX 5070, RX 9060 XT, RX 9070</p>
+    <p><strong>Gama alta</strong><br>Juegos a <strong>4K</strong>, 3D e IA en casa. <em>(Actual)</em><br><strong>Ejemplos:</strong> RTX 5070 Ti, RTX 5080, RTX 5090, RX 9070 XT</p>
+    <p><strong>Profesional e IA</strong><br>Drivers certificados para CAD, mucha VRAM, IA a gran escala. <em>(Profesional)</em><br><strong>Ejemplos:</strong> NVIDIA RTX PRO, AMD Radeon PRO, aceleradores de IA</p>
+    <h4>Características de la GPU y su memoria</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Unidad</th>
+<th>Ejemplo (RTX 5070)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modelo de GPU</strong></td>
+<td>Lo que más influye en la potencia.</td>
+<td>—</td>
+<td>GeForce RTX 5070</td>
+</tr>
+<tr>
+<td><strong>Núcleos</strong></td>
+<td>Unidades de cálculo (CUDA o Stream Processors).</td>
+<td>número</td>
+<td>6.144</td>
+</tr>
+<tr>
+<td><strong>Frecuencia</strong></td>
+<td>Velocidad de la GPU (base y turbo).</td>
+<td>MHz</td>
+<td>2.510 (turbo)</td>
+</tr>
+<tr>
+<td><strong>Cantidad de VRAM</strong></td>
+<td>Cuántos datos caben. 8 GB ya se quedan cortos en juegos nuevos.</td>
+<td>GB</td>
+<td>12 GB</td>
+</tr>
+<tr>
+<td><strong>Tipo de VRAM</strong></td>
+<td>Generación de la memoria.</td>
+<td>—</td>
+<td>GDDR7</td>
+</tr>
+<tr>
+<td><strong>Bus de memoria</strong></td>
+<td>Bits que viajan a la vez entre la GPU y la VRAM.</td>
+<td>bits</td>
+<td>192 bits</td>
+</tr>
+<tr>
+<td><strong>Ancho de banda</strong></td>
+<td>Datos por segundo que mueve la VRAM.</td>
+<td>GB/s</td>
+<td>672 GB/s</td>
+</tr>
+</tbody>
+</table></div>
+    <p>La <strong>VRAM</strong> es la memoria propia de la tarjeta: guarda texturas, modelos 3D y la imagen que se está formando.</p>
+    <h4>Características: calcular el ancho de banda de la VRAM</h4>
+    <figure class="figura"><img src="fig-08.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Características: calcular el ancho de banda de la VRAM"></figure>
+    <h4>Características físicas, de consumo y de conexión</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Valores habituales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Consumo (TGP)</strong></td>
+<td>Potencia que gasta la tarjeta. Decide la fuente.</td>
+<td>70 W a más de 500 W</td>
+</tr>
+<tr>
+<td><strong>Alimentación</strong></td>
+<td>Cables de la fuente que necesita.</td>
+<td>Ninguno (≤ 75 W), 8 pines o 16 pines</td>
+</tr>
+<tr>
+<td><strong>Longitud</strong></td>
+<td>Si cabe en la caja.</td>
+<td>170 a 360 mm</td>
+</tr>
+<tr>
+<td><strong>Grosor</strong></td>
+<td>Cuántas ranuras ocupa (tapa las vecinas).</td>
+<td>2, 2,5, 3 o más ranuras</td>
+</tr>
+<tr>
+<td><strong>Interfaz</strong></td>
+<td>Versión de PCIe y carriles que usa.</td>
+<td>PCIe 5.0 x16 (algunas, x8)</td>
+</tr>
+<tr>
+<td><strong>Salidas de vídeo</strong></td>
+<td>Tipo y número de conectores para monitores.</td>
+<td>1 HDMI 2.1 + 3 DisplayPort 2.1</td>
+</tr>
+<tr>
+<td><strong>Refrigeración</strong></td>
+<td>Número de ventiladores.</td>
+<td>1, 2 o 3 ventiladores</td>
+</tr>
+</tbody>
+</table></div>
+    <p><em>Los conectores de alimentación y vídeo se estudian en el <strong>tema de conectores</strong>.</em></p>
+    <h4>Características: funciones avanzadas de las gráficas actuales</h4>
+    <p><strong>Trazado de rayos</strong><br>Calcula cómo rebota la luz: sombras y reflejos realistas. Usa núcleos especiales (RT).</p>
+    <p><strong>Escalado con IA</strong><br>Dibuja a menos resolución y la IA amplía la imagen para ganar FPS. DLSS (NVIDIA), FSR (AMD), XeSS (Intel).</p>
+    <p><strong>Generación de fotogramas</strong><br>La IA inventa fotogramas intermedios para que el juego parezca más fluido.</p>
+    <p><strong>Codificación AV1</strong><br>Grabar y retransmitir partidas (streaming) con buena calidad sin cargar al procesador.<br>Para usarlas, el juego o el programa tiene que ser <strong>compatible</strong>.</p>
+    <h4>Nomenclatura: cómo leer el nombre de una gráfica NVIDIA</h4>
+    <figure class="figura"><img src="fig-09.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer el nombre de una gráfica NVIDIA"></figure>
+    <h4>Nomenclatura: gráficas AMD e Intel</h4>
+    <figure class="figura"><img src="fig-10.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: gráficas AMD e Intel"></figure>
+    <h4>Elegir y montar una tarjeta gráfica</h4>
+    <p><strong>Según el uso</strong><br>Ofimática: basta la <strong>integrada</strong>. Juegos a 1080p: gama de entrada. Edición o 4K: media-alta.</p>
+    <p><strong>Suficiente VRAM</strong><br><strong>8 GB</strong> se quedan cortos en juegos nuevos. Mejor <strong>12-16 GB</strong>.</p>
+    <p><strong>Fuente adecuada</strong><br>Potencia suficiente para su <strong>TGP</strong> y los <strong>cables</strong> que pide.</p>
+    <p><strong>Que quepa</strong><br>Comparar <strong>longitud</strong> y <strong>grosor</strong> con la ficha de la caja.</p>
+    <p><strong>Monitor a la tarjeta</strong><br>El cable del monitor va a la <strong>tarjeta</strong>, no a la placa.</p>
+    <p><strong>Controladores</strong><br>Instalar los del fabricante (NVIDIA App, AMD Adrenalin, Intel Arc) y mantenerlos al día.<br>Las gráficas grandes pesan más de 1,5 kg y se doblan: usar el <strong>soporte antipandeo</strong> si lo trae.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Tarjeta gráfica</strong></p>
+      <p><strong>Qué es</strong><br>Genera las imágenes del monitor. Chip principal: <strong>GPU</strong>. Tarjeta en PCIe x16 o integrada en el procesador.</p>
+      <p><strong>Función</strong><br>CPU envía órdenes → GPU calcula cada píxel → imagen en <strong>VRAM</strong> → salida al monitor. Fluidez en <strong>FPS</strong>. También vídeo, 3D e IA.</p>
+      <p><strong>Partes</strong><br>GPU, VRAM (GDDR6/GDDR7), VRM, disipador y ventiladores, salidas HDMI/DisplayPort, contactos PCIe, alimentación.</p>
+      <p><strong>Tipos</strong><br><strong>Integrada</strong>, <strong>dedicada</strong> o de portátil. Chips de NVIDIA, AMD e Intel; tarjetas de ensambladores. Gamas de entrada, media, alta y profesional.</p>
+      <p><strong>Características</strong><br>Modelo de GPU, núcleos, frecuencia, VRAM (cantidad, tipo, bus, ancho de banda), consumo <strong>TGP</strong>, longitud y grosor.</p>
+      <p><strong>Nomenclatura</strong><br>GeForce <strong>RTX 5070 Ti</strong>: familia, generación (50), gama (70), variante (Ti). Radeon <strong>RX 9070 XT</strong>. Intel <strong>Arc B580</strong>.</p>
+      <p><strong>Elegir y montar</strong></p>
+      <p>Según el uso y la VRAM. Comprobar fuente y espacio. Monitor conectado a la <strong>tarjeta</strong>. Drivers al día.</p>
+    </div>
+    <h3 id="tarjeta-de-sonido">Tarjeta de sonido</h3>
+    <p><em>También: tarjeta de audio, códec de audio</em></p>
+    <p><strong>Qué es</strong><br>Componente que <strong>convierte el sonido</strong>: de digital (números) a analógico para los altavoces y auriculares, y de analógico a digital para el micrófono.</p>
+    <p><strong>Dónde está</strong><br>Casi siempre <strong>integrada en la placa base</strong>: un chip llamado <strong>códec</strong> junto a los conectores de audio. También existe como tarjeta PCIe o como aparato externo USB.</p>
+    <h4>Función: convertir el sonido en ambos sentidos</h4>
+    <p>El ordenador solo trabaja con <strong>números</strong>, pero el sonido es una <strong>onda</strong>. La tarjeta tiene dos convertidores:</p>
+    <p><strong>Micrófono</strong><br>onda de sonido</p>
+    <p><strong>ADC</strong><br>analógico → digital</p>
+    <p><strong>Ordenador</strong><br>0110 1011…</p>
+    <p><strong>DAC</strong><br>digital → analógico</p>
+    <p><strong>Altavoz</strong><br>onda de sonido</p>
+    <p><strong>ADC (convertidor analógico-digital)</strong><br>Mide la onda del micrófono muchas veces por segundo y guarda cada medida como un número.</p>
+    <p><strong>DAC (convertidor digital-analógico)</strong><br>Convierte los números en una señal eléctrica que mueve la membrana de los altavoces o auriculares.</p>
+    <h4>Función: cómo se digitaliza el sonido</h4>
+    <figure class="figura"><img src="fig-11.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: cómo se digitaliza el sonido"></figure>
+    <h4>Partes de la tarjeta (o del sonido integrado)</h4>
+    <p><strong>Códec</strong><br>Chip que contiene el <strong>DAC</strong> y el <strong>ADC</strong>. Ej.: Realtek ALC897, ALC1220, ALC4080.</p>
+    <p><strong>Amplificador de auriculares</strong><br>Da potencia para mover auriculares exigentes.</p>
+    <p><strong>Procesador de sonido (DSP)</strong><br>Efectos, ecualizador y sonido envolvente virtual.</p>
+    <p><strong>Condensadores de audio y blindaje</strong><br>Componentes de calidad y una zona aislada para reducir el <strong>ruido</strong>.</p>
+    <p><strong>Conectores</strong><br>Minijack de 3,5 mm por colores (verde: salida, rosa: micrófono, azul: entrada) y salida óptica.</p>
+    <h4>Tipos de tarjeta de sonido</h4>
+    <figure class="figura"><img src="fig-12.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Tipos de tarjeta de sonido"></figure>
+    <h4>Características de una tarjeta de sonido</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Valores típicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frecuencia de muestreo</strong></td>
+<td>Medidas por segundo.</td>
+<td>44,1 kHz (CD), 48 kHz (vídeo), 96-384 kHz</td>
+</tr>
+<tr>
+<td><strong>Resolución</strong></td>
+<td>Precisión de cada medida.</td>
+<td>16 bits (CD), 24-32 bits</td>
+</tr>
+<tr>
+<td><strong>Canales</strong></td>
+<td>Cuántos altavoces maneja.</td>
+<td>2.0 (estéreo), 5.1, 7.1</td>
+</tr>
+<tr>
+<td><strong>Relación señal/ruido (SNR)</strong></td>
+<td>Diferencia entre el sonido y el ruido de fondo. Más es mejor.</td>
+<td>100-130 dB</td>
+</tr>
+<tr>
+<td><strong>Impedancia de auriculares</strong></td>
+<td>Auriculares que puede mover bien.</td>
+<td>Hasta 32, 300 o 600 Ω</td>
+</tr>
+</tbody>
+</table></div>
+    <p><strong>Sonido 5.1</strong><br>C<br>I<br>D<br>TI</p>
+    <p><strong>Subwoofer (.1)</strong><br>TD<br><strong>5</strong> altavoces + <strong>1</strong> de graves. I = izquierdo, C = central, D = derecho, T = trasero.</p>
+    <h4>Código colores Audio Placa Base</h4>
+    <figure class="figura"><img src="fig-13.jpg" width="532" height="380" loading="lazy" alt="Esquema: Código colores Audio Placa Base"></figure>
+    <h4>Características: cuánto ocupa el sonido sin comprimir</h4>
+    <figure class="figura"><img src="fig-14.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Características: cuánto ocupa el sonido sin comprimir"></figure>
+    <h4>Nomenclatura: cómo leer la ficha de una tarjeta de sonido</h4>
+    <figure class="figura"><img src="fig-15.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer la ficha de una tarjeta de sonido"></figure>
+    <h4>Elegir e instalar el sonido</h4>
+    <p><strong>¿Hace falta?</strong><br>Para un uso normal, el <strong>sonido integrado</strong> basta. Solo se compra aparte para grabar, para auriculares exigentes o si el integrado se estropea.</p>
+    <p><strong>Mejor externa</strong><br>Para grabar, una <strong>interfaz USB</strong>: lejos del ruido eléctrico de la caja.</p>
+    <p><strong>Controladores</strong><br>Instalar los del códec (por ejemplo, <strong>Realtek</strong>) o los de la tarjeta.</p>
+    <p><strong>Configurar Windows</strong><br>Elegir el <strong>dispositivo de salida</strong> correcto en la configuración de sonido.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Tarjeta de sonido</strong></p>
+      <p><strong>Qué es</strong><br>Convierte el sonido entre digital y analógico. Hoy, casi siempre un <strong>códec</strong> integrado en la placa.</p>
+      <p><strong>Función</strong><br><strong>ADC</strong>: micrófono → números. <strong>DAC</strong>: números → altavoces. Digitalizar = medir la onda muchas veces por segundo.</p>
+      <p><strong>Partes</strong><br>Códec (DAC + ADC), amplificador de auriculares, procesador de sonido (DSP), condensadores y blindaje, conectores.</p>
+      <p><strong>Tipos</strong><br><strong>Integrada</strong>, interna PCIe, <strong>externa USB</strong> y sonido por HDMI o DisplayPort.</p>
+      <p><strong>Características</strong><br>Frecuencia de <strong>muestreo</strong> (kHz), <strong>resolución</strong> (bits), <strong>canales</strong> (2.0, 5.1, 7.1), <strong>SNR</strong> (dB), impedancia (Ω).</p>
+      <p><strong>Nomenclatura</strong><br>«5.1 · 32 bits / 384 kHz · SNR 122 dB». En las placas: «Realtek ALC1220, 7.1 canales».</p>
+      <p><strong>Elegir y montar</strong><br>Normalmente basta la integrada. Para grabar, externa USB. Instalar controladores y elegir la salida en Windows.</p>
+    </div>
+    <h3 id="tarjeta-de-red">Tarjeta de red</h3>
+    <p><em>También: NIC (Network Interface Card), adaptador de red</em></p>
+    <p><strong>Qué es</strong><br>Componente que <strong>conecta el ordenador a una red</strong> local y a Internet, por <strong>cable</strong> o <strong>sin cables</strong> (Wi-Fi).</p>
+    <p><strong>Dónde está</strong><br>Casi siempre <strong>integrada en la placa base</strong>: el puerto de red trasero y, en muchas placas, un pequeño módulo Wi-Fi con antenas. También como tarjeta PCIe x1 o adaptador USB.</p>
+    <h4>Función: enviar y recibir datos por la red</h4>
+    <p><strong>Divide los datos</strong><br>en paquetes pequeños (tramas).</p>
+    <p><strong>Añade las direcciones</strong><br>MAC de origen y de destino.</p>
+    <p><strong>Los envía</strong><br>como señales eléctricas (cable) u ondas de radio (Wi-Fi).</p>
+    <p><strong>Al recibir</strong><br>comprueba que el paquete es para ella y lo pasa al sistema.</p>
+    <p><strong>La dirección MAC</strong></p>
+    <p><strong>3C:7C:3F:1A:2B:9E</strong><br>Número <strong>único</strong> grabado de fábrica: <strong>48 bits</strong> escritos como 12 cifras hexadecimales. Se ve con <strong>ipconfig /all</strong>.</p>
+    <p><strong>3C:7C:3F</strong></p>
+    <p><strong>1A:2B:9E</strong><br><strong>Primera mitad</strong>: identifica al fabricante.<br><strong>Segunda mitad</strong>: número de serie de la tarjeta.</p>
+    <h4>Partes de la tarjeta de red</h4>
+    <p><strong>Controlador de red</strong><br>Chip que hace todo el trabajo. Ej.: Realtek RTL8125, Intel I226-V (2,5 Gb/s).</p>
+    <p><strong>Puerto de red (RJ45)</strong><br>Donde se conecta el cable. Sus dos <strong>LED</strong> indican enlace y actividad.</p>
+    <p><strong>Módulo Wi-Fi</strong><br>Tarjeta pequeña M.2 con el chip inalámbrico y el <strong>Bluetooth</strong>. Ej.: Intel BE200.</p>
+    <p><strong>Antenas</strong><br>Se enroscan detrás de la placa o de la tarjeta. Sin ellas el Wi-Fi apenas llega.</p>
+    <h4>Tipos de tarjeta de red</h4>
+    <p>Según <strong>el medio que usa</strong></p>
+    <p><strong>Cableada (Ethernet)</strong><br>Cable de red con conector RJ45. <strong>Más estable</strong> y con menos retardo.</p>
+    <p><strong>Inalámbrica (Wi-Fi)</strong><br>Ondas de radio. Comodidad, pero depende de la distancia y las paredes.</p>
+    <p><strong>Bluetooth</strong><br>Red de <strong>muy corto alcance</strong> para auriculares, mandos y ratones.</p>
+    <p>Según <strong>el formato</strong></p>
+    <p><strong>Integrada</strong> <em>(El más común)</em><br>En la placa base.</p>
+    <p><strong>Tarjeta PCIe x1</strong> <em>(Actual)</em><br>Añadir Wi-Fi o red de 10 Gb/s.</p>
+    <p><strong>Módulo M.2</strong> <em>(Actual)</em><br>Wi-Fi en placas y portátiles.</p>
+    <p><strong>Adaptador USB</strong> <em>(Actual)</em><br>Barato y rápido de poner.</p>
+    <h4>Características de la red por cable: la velocidad</h4>
+    <p><strong>Velocidades de Ethernet</strong></p>
+    <p><strong>Otros datos</strong></p>
+    <ul>
+<li><strong>Autonegociación</strong>: se pone sola a la velocidad más alta que admitan la tarjeta, el cable y el router.</li>
+<li><strong>Full duplex</strong>: envía y recibe a la vez.</li>
+<li><strong>Wake on LAN</strong>: encender el PC desde la red.</li>
+<li>El <strong>cable</strong> también limita: para 2,5 Gb/s hace falta categoría 5e o superior (tema de conectores).</li>
+</ul>
+    <p><strong>100 Mb/s</strong> <em>(Obsoleto)</em><br>Fast Ethernet</p>
+    <p><strong>1 Gb/s</strong> <em>(Actual)</em><br>Gigabit Ethernet: placas básicas</p>
+    <p><strong>2,5 Gb/s</strong> <em>(El más común)</em><br>2.5GbE: lo normal en placas actuales</p>
+    <p><strong>5 Gb/s</strong> <em>(Actual)</em><br>5GbE: placas de gama alta</p>
+    <p><strong>10 Gb/s</strong> <em>(Profesional)</em><br>10GbE: servidores y tarjetas aparte</p>
+    <h4>Características de la red sin cables: el Wi-Fi</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Norma</th>
+<th>Año</th>
+<th>Bandas</th>
+<th>Máx. teórica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wi-Fi 4</td>
+<td>802.11n</td>
+<td>2009</td>
+<td>2,4 y 5 GHz</td>
+<td>600 Mb/s</td>
+</tr>
+<tr>
+<td>Wi-Fi 5</td>
+<td>802.11ac</td>
+<td>2013</td>
+<td>5 GHz</td>
+<td>3,5 Gb/s</td>
+</tr>
+<tr>
+<td>Wi-Fi 6</td>
+<td>802.11ax</td>
+<td>2019</td>
+<td>2,4 y 5 GHz</td>
+<td>9,6 Gb/s</td>
+</tr>
+<tr>
+<td>Wi-Fi 6E</td>
+<td>802.11ax</td>
+<td>2020</td>
+<td>2,4, 5 y 6 GHz</td>
+<td>9,6 Gb/s</td>
+</tr>
+<tr>
+<td><strong>Wi-Fi 7</strong></td>
+<td>802.11be</td>
+<td>2024</td>
+<td>2,4, 5 y 6 GHz</td>
+<td><strong>46 Gb/s</strong></td>
+</tr>
+</tbody>
+</table></div>
+    <p><strong>Otros datos</strong></p>
+    <ul>
+<li><strong>Banda</strong>: 2,4 GHz llega más lejos; 5 y 6 GHz son más rápidas.</li>
+<li><strong>Antenas (MIMO)</strong>: 2x2 = 2 para enviar y 2 para recibir.</li>
+<li><strong>Ancho de canal</strong>: 80, 160 o 320 MHz. Más ancho, más velocidad.</li>
+<li><strong>Bluetooth</strong>: 5.x o 6.0.</li>
+</ul>
+    <p>La velocidad <strong>real</strong> depende de la distancia, las paredes y el router: es <strong>mucho menor</strong>.</p>
+    <h4>Nomenclatura: cómo leer la ficha de una tarjeta de red</h4>
+    <figure class="figura"><img src="fig-16.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer la ficha de una tarjeta de red"></figure>
+    <h4>Elegir, instalar y comprobar la tarjeta de red</h4>
+    <p><strong>Cable si se puede</strong><br>Para un PC de sobremesa, el cable es <strong>más estable</strong>: menos cortes y menos retardo.</p>
+    <p><strong>Wi-Fi igual o mejor que el router</strong><br>Una tarjeta Wi-Fi 7 con un router Wi-Fi 5 funciona a velocidad <strong>Wi-Fi 5</strong>.</p>
+    <p><strong>Poner las antenas</strong><br>Sin antenas, el Wi-Fi apenas tiene cobertura. Mejor en vertical.</p>
+    <p><strong>Comprobar</strong><br>Instalar los <strong>controladores</strong>. Ver la MAC con <strong>ipconfig /all</strong> y el modelo en el Administrador de dispositivos.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Tarjeta de red</strong></p>
+      <p><strong>Qué es</strong><br>Conecta el ordenador a una red y a Internet, por cable o sin cables. <strong>NIC</strong>. Casi siempre integrada en la placa.</p>
+      <p><strong>Función</strong><br>Divide los datos en paquetes, añade la <strong>dirección MAC</strong> (48 bits, única) y los envía como señal eléctrica o de radio.</p>
+      <p><strong>Partes</strong><br>Controlador de red, puerto RJ45 con LED, módulo Wi-Fi con Bluetooth y antenas.</p>
+      <p><strong>Tipos</strong><br>Por <strong>medio</strong>: Ethernet, Wi-Fi, Bluetooth. Por <strong>formato</strong>: integrada, PCIe x1, M.2, USB.</p>
+      <p><strong>Características</strong><br>Ethernet: 1, <strong>2,5</strong>, 5, 10 Gb/s. Wi-Fi: norma (Wi-Fi 6E, <strong>7</strong>), bandas, antenas (2x2), ancho de canal.</p>
+      <p><strong>Nomenclatura</strong><br>«Intel <strong>Wi-Fi 7 BE200</strong> · 2x2 · 320 MHz · BT 5.4». En cable: «10/100/1000/2500 Mb/s».</p>
+      <p><strong>Elegir y montar</strong><br>Cable si se puede. Wi-Fi acorde al router. Poner antenas, instalar drivers y comprobar con <strong>ipconfig /all</strong>.</p>
+    </div>
+    <h3 id="otras-tarjetas-de-expansion">Otras tarjetas de expansión</h3>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Tarjeta</th>
+<th>Qué es y para qué sirve</th>
+<th>Ranura</th>
+<th>Situación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Capturadora de vídeo</strong></td>
+<td>Recibe la imagen de una consola o una cámara para grabarla o retransmitirla.</td>
+<td>PCIe x4</td>
+<td>Usada por streamers</td>
+</tr>
+<tr>
+<td><strong>Controladora de puertos</strong></td>
+<td>Añade puertos USB o SATA a una placa que tiene pocos.</td>
+<td>PCIe x1-x4</td>
+<td>Reparaciones y ampliaciones</td>
+</tr>
+<tr>
+<td><strong>Adaptador M.2 a PCIe</strong></td>
+<td>Permite poner uno o varios SSD NVMe en una ranura PCIe.</td>
+<td>PCIe x4-x16</td>
+<td>Placas sin M.2 libre</td>
+</tr>
+<tr>
+<td><strong>Tarjeta de diagnóstico (POST)</strong></td>
+<td>Muestra un código que indica en qué paso falla el arranque.</td>
+<td>PCIe x1</td>
+<td>Herramienta de taller</td>
+</tr>
+<tr>
+<td><strong>Módem, sintonizadora de TV, FireWire</strong></td>
+<td>Conexión por teléfono, ver la tele, cámaras antiguas.</td>
+<td>PCI</td>
+<td><strong>Obsoletas</strong></td>
+</tr>
+</tbody>
+</table></div>
+    <h2 id="el-almacenamiento-interno">2. El almacenamiento interno</h2>
+    <p><em>Conceptos comunes, disco duro (HDD), unidad de estado sólido (SSD) y unidades ópticas</em></p>
+    <h3 id="que-es-el-almacenamiento">Qué es el almacenamiento</h3>
+    <p>El <strong>almacenamiento</strong> guarda el sistema operativo, los programas y los archivos de forma <strong>permanente</strong>: los datos <strong>no se borran</strong> al apagar el ordenador.</p>
+    <p><strong>Memoria RAM (ya estudiada)</strong><br>Guarda lo que se está usando <strong>en este momento</strong>. Es <strong>volátil</strong>: se borra al apagar. Muy rápida y de poca capacidad (8-64 GB).</p>
+    <p><strong>Almacenamiento</strong><br>Guarda los datos <strong>aunque se apague</strong>. Más lento que la RAM y de mucha más capacidad (0,5-30 TB).<br>Hoy el disco principal de cualquier ordenador nuevo debe ser un <strong>SSD</strong>. El <strong>disco duro</strong> queda para guardar muchos datos a bajo precio.</p>
+    <h3 id="clasificacion-de-las-unidades-de-almacenamiento">Clasificación de las unidades de almacenamiento</h3>
+    <figure class="figura"><img src="fig-17.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Clasificación de las unidades de almacenamiento"></figure>
+    <h3 id="caracteristicas-comunes-a-todas-las-unidades">Características comunes a todas las unidades</h3>
+    <p><strong>Capacidad</strong><br>Cuántos datos caben.</p>
+    <p><strong>GB, TB</strong></p>
+    <p><strong>Velocidad secuencial</strong><br>Leer o escribir archivos grandes (una película).</p>
+    <p><strong>MB/s</strong></p>
+    <p><strong>Velocidad aleatoria</strong><br>Muchos archivos pequeños (arrancar Windows). <strong>La que más se nota.</strong></p>
+    <p><strong>IOPS</strong></p>
+    <p><strong>Tiempo de acceso</strong><br>Lo que tarda en empezar a leer un dato.</p>
+    <p><strong>ms o µs</strong></p>
+    <p><strong>Interfaz</strong><br>Por dónde se comunica con la placa.</p>
+    <p><strong>SATA, PCIe</strong><br>IOPS = operaciones de entrada/salida por segundo · ms = milisegundos · µs = microsegundos (milésima de ms).</p>
+    <h3 id="por-que-un-disco-de-1-tb-aparece-con-931-gb">¿Por qué un disco de 1 TB aparece con 931 GB?</h3>
+    <figure class="figura"><img src="fig-18.jpg" width="1200" height="490" loading="lazy" alt="Esquema: ¿Por qué un disco de 1 TB aparece con 931 GB?"></figure>
+    <h3 id="disco-duro-hdd">Disco duro (HDD)</h3>
+    <p><em>También: HDD (Hard Disk Drive), disco mecánico</em></p>
+    <p><strong>Qué es</strong><br>Unidad de almacenamiento que guarda los datos de forma <strong>magnética</strong> sobre unos discos metálicos que <strong>giran</strong>. Es un dispositivo <strong>mecánico</strong>: tiene piezas que se mueven.</p>
+    <p><strong>Dónde está</strong><br>En las <strong>bahías</strong> de 3,5" de la caja. Se conecta a la placa por <strong>SATA</strong> y recibe corriente de la fuente.</p>
+    <h4>Función: cómo lee y escribe los datos</h4>
+    <figure class="figura"><img src="fig-19.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: cómo lee y escribe los datos"></figure>
+    <h4>Función: cómo se organizan los datos en el plato</h4>
+    <figure class="figura"><img src="fig-20.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: cómo se organizan los datos en el plato"></figure>
+    <h4>Partes de un disco duro</h4>
+    <figure class="figura"><img src="fig-21.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Partes de un disco duro"></figure>
+    <figure class="figura"><img src="fig-22.jpg" width="1000" height="563" loading="lazy" alt="Esquema: Partes de un disco duro"></figure>
+    <h4>Partes de un disco duro en detalle</h4>
+    <p><strong>Platos</strong><br>Será el <strong>lugar donde se guarda la información</strong>. Están instalados en forma horizontal y cada plato consta de dos caras o superficies de grabación magnetizadas. Estos normalmente están construidos en <strong>metal o cristal</strong>. Para almacenar la información en ellos disponen de celdas en donde es posible magnetizarlas de forma positiva o negativa (1 o 0). El acabado de ellos es exactamente igual que un espejo, en ellos se almacena una inmensa cantidad de datos y la superficie debe ser perfecta.</p>
+    <p><strong>Cabezales de lectura</strong><br>El segundo elemento más importante son los <strong>cabezales de lectura</strong>, <strong>que tenemos uno por cada cara o superficie de grabación</strong>. Estos cabezales realmente no <strong>hacen contacto con los platos</strong>, por lo que no existe un desgaste de los mismos. Cuando los platos giran, se crea una fina película de aire que impide el contado entre ello y la cabeza lectora (aproximadamente 3 nm de separación). <strong>Esa es una de las principales ventajas respecto a los SSD, cuyas celdas sí se degradan con los borrados y escrituras.</strong></p>
+    <p><strong>Motores</strong><br>Hemos visto la presencia de muchos elementos mecánicos dentro de un disco duro, pero el que más lo demuestra es la presencia de motores. Salvo los ventiladores, es el único elemento de este tipo en un PC, y la principal fuente de lentitud de los discos duros. <strong>El motor hace girar los platos a una determinada velocidad, podrá ser de 5.400 RPM, 7.200 o 10.000 RPM</strong> para los más rápidos. Mientras no se alcance esa velocidad, no se podrá interactuar con los discos, y es una gran fuente de lentitud.<br>A esto le sumamos el motor o mejor dicho el <strong>electroimán que hace mover los</strong> cabezales de lectura para situarse en el sito en donde está el dato. Esto también conlleva tiempo, siendo una fuente más de lentitud.</p>
+    <p><strong>Caché</strong><br>Al menos las unidades actuales tienen un chip de memoria integrada en el circuito electrónico. Éste <strong>hace las veces de puente de intercambio de información desde los platos físicos hasta la memoria RAM.</strong> Es como un búfer dinámico para aligerar el acceso a la información física y suele ser de 64 MB.</p>
+    <p><strong>Encapsulado</strong><br>El encapsulado es algo muy importante para un HDD, ya que, a diferencia de los SSD, <strong>el interior debe estar completamente presurizado</strong> para que no entre ni una sola mota de polvo. Tengamos en cuenta que los platos giran a una enorme velocidad, y la aguja de los cabezales tan solo mide unos micrómetros. Cualquier elemento sólido, por minúsculo que sea puede provocar daños irreversibles a la unidad.</p>
+    <h4>Tipos según el formato y la forma de grabar</h4>
+    <figure class="figura"><img src="fig-23.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Tipos según el formato y la forma de grabar"></figure>
+    <h4>Formatos: 3,5 y 2,5 pulgadas</h4>
+    <figure class="figura"><img src="fig-24.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Formatos: 3,5 y 2,5 pulgadas"></figure>
+    <h4>Interfaz SATA</h4>
+    <p>Este es el <strong>estándar de comunicación en los HDD de los PC actuales</strong> sustituto del IDE. En este caso se utiliza un bus serie mediante el <strong>protocolo AHCI</strong> en lugar de paralelo para transmitir los datos. Es bastante más rápido que el tradicional IDE y más eficiente con <strong>transferencias máximas de 600 MB/s</strong>. Además, <strong>permite conexiones en caliente</strong> de los dispositivos y cuenta con buses mucho más pequeños y manejables. En cualquier caso, <strong>un disco duro mecánico actual solamente puede llegar a unos 400 MB/s</strong> como máximo en lectura, mientras que los SSD SATA sí que aprovechan al máximo este bus.</p>
+    <figure class="figura"><img src="fig-25.jpg" width="600" height="600" loading="lazy" alt="Esquema: Interfaz SATA"></figure>
+    <h4>Interfaz SAS</h4>
+    <p>Esta es <strong>la evolución de la interfaz SCSI,</strong> y es un bus que funciona en serie como el SATA, aunque aún se siguen utilizando comandos de tipo SCSI para interactuar con los discos duros. Una de sus propiedades, es que es <strong>posible conectar varios dispositivos en un mismo bus</strong> y además es capaz de proporcionar una tasa en transferencia constante para cada uno de ellos. Podemos conectar <strong>más de 16 dispositivos</strong> y cuenta con <strong>idéntica interfaz de conexión que los discos SATA</strong>, por lo que es ideal para montar configuraciones RAID en servidores.</p>
+    <p>Su velocidad es menor que SATA, pero una característica importante es que <strong>la controladora SAS puede comunicarse con un disco SATA</strong>, pero una controladora SATA no puede comunicarse con un disco SAS.</p>
+    <figure class="figura"><img src="fig-26.png" width="444" height="264" loading="lazy" alt="Esquema: Interfaz SAS"></figure>
+    <h4>Tipos según el uso</h4>
+    <p>Según <strong>el uso para el que está diseñado</strong></p>
+    <p><strong>Escritorio</strong><br>Para un PC. Pensado para unas horas de uso al día. <em>(Actual)</em></p>
+    <p><strong>Ejemplos:</strong> WD Blue, Seagate BarraCuda</p>
+    <p><strong>NAS</strong><br>Funciona <strong>24 horas al día</strong> junto a otros discos. Siempre CMR. <em>(Actual)</em></p>
+    <p><strong>Ejemplos:</strong> WD Red Plus, Seagate IronWolf</p>
+    <p><strong>Videovigilancia</strong><br>Graba vídeo de cámaras <strong>sin parar</strong>. <em>(Actual)</em></p>
+    <p><strong>Ejemplos:</strong> WD Purple, Seagate SkyHawk</p>
+    <p><strong>Centro de datos</strong><br>Máxima capacidad y fiabilidad. Más de 30 TB. <em>(Profesional)</em></p>
+    <p><strong>Ejemplos:</strong> WD Ultrastar, Seagate Exos</p>
+    <h4>Características de un disco duro</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Unidad</th>
+<th>Valores en 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Capacidad</strong></td>
+<td>Cuántos datos caben.</td>
+<td>TB</td>
+<td>1 a más de 30 TB</td>
+</tr>
+<tr>
+<td><strong>Velocidad de giro</strong></td>
+<td>Vueltas del plato por minuto. Más, más rápido.</td>
+<td>rpm</td>
+<td>5.400 o 7.200 rpm</td>
+</tr>
+<tr>
+<td><strong>Caché</strong></td>
+<td>Memoria rápida de la placa controladora.</td>
+<td>MB</td>
+<td>64 a 512 MB</td>
+</tr>
+<tr>
+<td><strong>Transferencia</strong></td>
+<td>Velocidad de lectura secuencial.</td>
+<td>MB/s</td>
+<td>150-280 MB/s</td>
+</tr>
+<tr>
+<td><strong>Tiempo de acceso</strong></td>
+<td>Lo que tarda en llegar al dato.</td>
+<td>ms</td>
+<td>8-12 ms</td>
+</tr>
+<tr>
+<td><strong>Interfaz</strong></td>
+<td>Conexión con la placa.</td>
+<td>—</td>
+<td>SATA III (6 Gb/s)</td>
+</tr>
+<tr>
+<td><strong>Formato</strong></td>
+<td>Tamaño del disco.</td>
+<td>pulgadas</td>
+<td>3,5" o 2,5"</td>
+</tr>
+<tr>
+<td><strong>Consumo y ruido</strong></td>
+<td>Electricidad que gasta y ruido al girar.</td>
+<td>W, dB</td>
+<td>5-8 W, 20-30 dB</td>
+</tr>
+</tbody>
+</table></div>
+    <h4>Nomenclatura: cómo leer el nombre de un disco duro</h4>
+    <figure class="figura"><img src="fig-27.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer el nombre de un disco duro"></figure>
+    <h4>Elegir, montar y cuidar un disco duro</h4>
+    <p><strong>Para qué usarlo hoy</strong><br><strong>Segundo disco</strong> para fotos, vídeos y copias de seguridad, NAS. <strong>No</strong> como disco principal.</p>
+    <p><strong>Elegir bien</strong><br>Para NAS o servidor: gama NAS y grabación <strong>CMR</strong>.</p>
+    <p><strong>Montaje</strong><br>Atornillado en una <strong>bahía</strong> de 3,5", mejor con gomas antivibración.</p>
+    <p><strong>Sin golpes</strong><br><strong>No moverlo</strong> mientras gira. Esperar a que pare.</p>
+    <p><strong>Vigilar su salud</strong><br>Con <strong>CrystalDiskInfo</strong> (S.M.A.R.T.). Clics o ruidos raros = avería cercana.</p>
+    <p><strong>No abrirlo</strong><br>Una mota de polvo dentro lo estropea. Solo en prácticas con discos averiados.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Disco duro (HDD)</strong></p>
+      <p><strong>Qué es</strong><br>Guarda los datos de forma <strong>magnética</strong> en platos que giran. Es <strong>mecánico</strong>. Va en una bahía y se conecta por SATA.</p>
+      <p><strong>Función</strong><br>El cabezal orienta zonas magnéticas (0 y 1) sin tocar el plato. Datos en <strong>pistas</strong> y <strong>sectores</strong> (4.096 bytes).</p>
+      <p><strong>Partes</strong><br>Platos, motor, cabezales, brazo actuador, carcasa sellada y placa controladora con caché.</p>
+      <p><strong>Tipos</strong><br>Por <strong>formato</strong>: 3,5" y 2,5". Por <strong>grabación</strong>: CMR y SMR. Por <strong>uso</strong>: escritorio, NAS, vigilancia, centro de datos.</p>
+      <p><strong>Características</strong><br>Capacidad (TB), giro (<strong>rpm</strong>), caché (MB), transferencia (MB/s), acceso (ms), interfaz SATA III.</p>
+      <p><strong>Nomenclatura</strong><br>Seagate <strong>IronWolf 4 TB</strong> · 3,5" · SATA 6 Gb/s · 5.400 rpm · 256 MB · <strong>CMR</strong>.</p>
+      <p><strong>Elegir y montar</strong><br>Para guardar mucho y barato, no como disco principal. Sin golpes, vigilar S.M.A.R.T. y nunca abrirlo.</p>
+    </div>
+    <h3 id="ssd">SSD</h3>
+    <p><em>Unidad de estado sólido (Solid State Drive), disco sólido</em></p>
+    <p><strong>Qué es</strong><br>Unidad de almacenamiento que guarda los datos en chips de <strong>memoria flash NAND</strong>, como un pendrive. <strong>No tiene piezas móviles</strong>.</p>
+    <p><strong>Dónde está</strong><br>Si es <strong>M.2</strong>: atornillado a la placa base, a veces bajo un disipador. Si es de <strong>2,5"</strong>: en una bahía de la caja, conectado por SATA.</p>
+    <h4>Función: cómo guarda los datos un SSD</h4>
+    <figure class="figura"><img src="fig-28.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: cómo guarda los datos un SSD"></figure>
+    <h4>Partes de un SSD</h4>
+    <figure class="figura"><img src="fig-29.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Partes de un SSD"></figure>
+    <h4>Tipos según la celda de memoria</h4>
+    <figure class="figura"><img src="fig-30.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Tipos según la celda de memoria"></figure>
+    <h4>Tipos según la celda de memoria (2)</h4>
+    <figure class="figura"><img src="fig-31.jpg" width="1200" height="675" loading="lazy" alt="Esquema: Tipos según la celda de memoria (2)"></figure>
+    <h4>Tipos según el formato (dibujados a escala)</h4>
+    <figure class="figura"><img src="fig-32.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Tipos según el formato (dibujados a escala)"></figure>
+    <h4>Tipos según la interfaz y el protocolo</h4>
+    <p>Según <strong>la interfaz por la que se comunica (el «idioma» que habla)</strong></p>
+    <p><strong>SATA (protocolo AHCI)</strong><br>El mismo sistema que los <strong>discos duros</strong>. SATA III está limitada a 6 Gb/s: en la práctica, unos <strong>550 MB/s</strong>. No ha cambiado desde 2009. <em>(Poco uso)</em><br>Formatos: <strong>2,5"</strong> y algunos M.2.<br><strong>Uso:</strong> renovar equipos antiguos sin M.2.</p>
+    <p><strong>NVMe (sobre PCI Express)</strong><br>Diseñado para <strong>memoria flash</strong>. Usa normalmente <strong>4 carriles PCIe</strong> y hace muchísimas operaciones a la vez: <strong>varias veces más rápido</strong>. <em>(El más común)</em><br>Formato: <strong>M.2</strong> casi siempre.<br><strong>Uso:</strong> disco principal de cualquier equipo nuevo.<br><strong>Ojo:</strong> existen SSD <strong>M.2 SATA</strong> y <strong>M.2 NVMe</strong>. Por fuera se parecen mucho, pero no son lo mismo. Hay que mirar en el manual de la placa qué admite cada ranura M.2.</p>
+    <h4>SSD - Tipos</h4>
+    <figure class="figura"><img src="fig-33.jpg" width="1200" height="490" loading="lazy" alt="Esquema: SSD - Tipos"></figure>
+    <h4>Características de un SSD</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Unidad</th>
+<th>Valores habituales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Capacidad</strong></td>
+<td>Cuántos datos caben.</td>
+<td>GB, TB</td>
+<td>500 GB a 8 TB</td>
+</tr>
+<tr>
+<td><strong>Lectura / escritura secuencial</strong></td>
+<td>Velocidad con archivos grandes.</td>
+<td>MB/s</td>
+<td>550 (SATA) a 14.000 (PCIe 5.0)</td>
+</tr>
+<tr>
+<td><strong>Lectura aleatoria</strong></td>
+<td>Operaciones pequeñas por segundo.</td>
+<td>IOPS</td>
+<td>90.000 a 2.000.000</td>
+</tr>
+<tr>
+<td><strong>Durabilidad</strong></td>
+<td>Datos que se pueden escribir antes de gastarse.</td>
+<td>TBW</td>
+<td>300 a 2.400 TBW</td>
+</tr>
+<tr>
+<td><strong>Tipo de celda</strong></td>
+<td>Bits por celda.</td>
+<td>—</td>
+<td>TLC o QLC</td>
+</tr>
+<tr>
+<td><strong>Caché</strong></td>
+<td>Si lleva DRAM propia o usa la RAM del PC.</td>
+<td>—</td>
+<td>DRAM o HMB</td>
+</tr>
+<tr>
+<td><strong>Interfaz</strong></td>
+<td>Protocolo, versión de PCIe y carriles.</td>
+<td>—</td>
+<td>NVMe PCIe 4.0 x4</td>
+</tr>
+<tr>
+<td><strong>Garantía</strong></td>
+<td>Años o TBW, lo que llegue antes.</td>
+<td>años</td>
+<td>3 a 5 años</td>
+</tr>
+</tbody>
+</table></div>
+    <h4>Características: la velocidad según la interfaz</h4>
+    <figure class="figura"><img src="fig-34.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Características: la velocidad según la interfaz"></figure>
+    <h4>Características: durabilidad y temperatura</h4>
+    <p><strong>Durabilidad (TBW)</strong></p>
+    <p><strong>600 TBW</strong><br><strong>Terabytes escritos</strong> antes de gastarse. Un SSD de 1 TB con 600 TBW se puede <strong>llenar unas 600 veces</strong>.<br>Un usuario normal escribe <strong>10-30 TB al año</strong>: dura muchos años.</p>
+    <p><strong>Temperatura</strong></p>
+    <p><strong>70-80 °C</strong><br>A partir de ahí el SSD <strong>baja su velocidad</strong> para protegerse.<br>Muchas placas traen un <strong>disipador</strong> para la ranura M.2. Los <strong>PCIe 5.0</strong> casi siempre lo necesitan.</p>
+    <h4>Nomenclatura: cómo leer el nombre de un SSD</h4>
+    <figure class="figura"><img src="fig-35.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer el nombre de un SSD"></figure>
+    <h4>Elegir, montar y cuidar un SSD</h4>
+    <p><strong>NVMe para equipos nuevos</strong><br>Cuesta casi lo mismo que uno SATA y es varias veces más rápido.</p>
+    <p><strong>Comprobar la ranura M.2</strong><br>Que admita <strong>NVMe</strong> (o SATA), su versión de PCIe y la longitud (<strong>2280</strong>).</p>
+    <p><strong>Capacidad y celda</strong><br>Disco de sistema: al menos <strong>1 TB</strong>, TLC y con DRAM. Para guardar: QLC.</p>
+    <p><strong>Disipador</strong><br>Usar el de la placa en los NVMe rápidos. Quitar el <strong>plástico</strong> de la almohadilla.</p>
+    <p><strong>Dejar espacio libre</strong><br>Un SSD casi lleno va más lento. Dejar un <strong>10-20 %</strong> libre.</p>
+    <p><strong>No desfragmentar</strong><br>Windows lo optimiza con <strong>TRIM</strong>. Desfragmentarlo solo lo desgasta.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: SSD</strong></p>
+      <p><strong>Qué es</strong><br>Guarda los datos en <strong>memoria flash NAND</strong>. Sin piezas móviles. M.2 en la placa o 2,5" en una bahía.</p>
+      <p><strong>Función</strong><br>Celdas con carga eléctrica. Escribe por <strong>páginas</strong> y borra por <strong>bloques</strong>. La controladora reparte el desgaste y usa <strong>TRIM</strong>.</p>
+      <p><strong>Partes</strong><br>Controladora, chips NAND, caché DRAM (o HMB) y contactos.</p>
+      <p><strong>Tipos</strong><br>Por <strong>celda</strong>: SLC, MLC, <strong>TLC</strong>, QLC. Por <strong>formato</strong>: 2,5", <strong>M.2 2280</strong>, 2242, 2230. Por <strong>interfaz</strong>: SATA o <strong>NVMe</strong>.</p>
+      <p><strong>Características</strong><br>Capacidad, velocidad secuencial (MB/s) y aleatoria (IOPS), durabilidad (<strong>TBW</strong>), celda, caché, interfaz, garantía.</p>
+      <p><strong>Nomenclatura</strong><br>Samsung <strong>990 PRO 2 TB</strong> · M.2 2280 · <strong>NVMe PCIe 4.0 x4</strong> · 7.450 MB/s · 1.200 TBW.</p>
+      <p><strong>Elegir y montar</strong><br>NVMe para equipos nuevos, comprobar la ranura M.2, disipador, dejar espacio libre y no desfragmentar.</p>
+    </div>
+    <h3 id="que-es-un-raid">Qué es un RAID</h3>
+    <p><strong>RAID significa Redundant Array of Independent Disks</strong> y se trata de un sistema de almacenamiento de datos utilizando múltiples unidades de almacenamiento. En ellas, <strong>se distribuyen los datos como si de una sola unidad se tratase, o se replican éstos para asegurar la integridad de los mismos frente a fallos</strong>. Estas unidades de almacenamiento pueden ser, tanto discos duros HDD o mecánicos, como unidades SSD o de estado sólido, incluso M.2.</p>
+    <p>En la actualidad <strong>existen una gran cantidad de niveles RAID</strong>, que consiste en la configuración y asociación de estos discos duros de distintas formas. Por ejemplo, el <strong>RAID 0</strong> une dos discos o más en uno solo para distribuir los datos en todos ellos. Es <strong>ideal para ampliar el almacenamiento</strong> viendo solamente un disco duro en el sistema, por ejemplo, dos HDD de 1 TB pueden formar uno solo de 2 TB. Por otro lado, el <strong>RAID 1</strong> es justo lo contrario, es una configuración con <strong>dos o más discos en espejo</strong> para que los datos se guarden replicados en cada uno de ellos.</p>
+    <figure class="figura"><img src="fig-36.jpg" width="1200" height="675" loading="lazy" alt="Esquema: Qué es un RAID"></figure>
+    <h3 id="unidades-opticas-y-otras-unidades-en-desuso">Unidades ópticas y otras unidades en desuso</h3>
+    <p><strong>Unidad óptica</strong>: lee (y a veces graba) discos mediante un <strong>láser</strong> que detecta marcas microscópicas en la superficie del disco.</p>
+    <p><strong>Disquete 3,5"</strong> <em>(Obsoleto)</em></p>
+    <p><strong>1,44 MB</strong></p>
+    <p><strong>CD</strong> <em>(Obsoleto)</em></p>
+    <p><strong>700 MB</strong></p>
+    <p><strong>DVD</strong> <em>(Poco uso)</em></p>
+    <p><strong>4,7 / 8,5 GB</strong></p>
+    <p><strong>Blu-ray</strong> <em>(Poco uso)</em></p>
+    <p><strong>25, 50 y 100 GB</strong><br>Las cajas nuevas ya no tienen hueco para ellas: quien las necesita compra una <strong>unidad externa USB</strong>.<br>También han desaparecido los <strong>discos híbridos SSHD</strong> y la memoria <strong>Intel Optane</strong> (dejó de fabricarse en 2022).</p>
+    <h3 id="mantenimiento-cuidar-los-discos-y-los-datos">Mantenimiento: cuidar los discos y los datos</h3>
+    <p><strong>S.M.A.R.T.</strong></p>
+    <p>Todos los discos vigilan su salud. <strong>CrystalDiskInfo</strong> muestra estado, temperatura y horas de uso. Si dice «Precaución»: copia de seguridad y cambiar el disco.</p>
+    <p><strong>Optimizar, no desfragmentar</strong><br>Windows desfragmenta los <strong>discos duros</strong> y aplica <strong>TRIM</strong> a los SSD de forma automática.</p>
+    <p><strong>Dejar espacio libre</strong><br>Un disco casi lleno va más lento. Deja al menos un <strong>10-20 %</strong> libre.</p>
+    <p><strong>Copias de seguridad 3-2-1</strong><br><strong>3</strong> copias, en <strong>2</strong> soportes distintos, <strong>1</strong> fuera de casa. Cualquier disco puede fallar sin avisar.</p>
+    <h2 id="la-fuente-de-alimentacion">3. La fuente de alimentación</h2>
+    <p><em>Cómo convierte la corriente, formatos, eficiencia, protecciones y cálculo de la potencia</em></p>
+    <h3 id="fuente-de-alimentacion">Fuente de alimentación</h3>
+    <p><em>También: PSU (Power Supply Unit), fuente ATX</em></p>
+    <p><strong>Qué es</strong><br>Componente que <strong>convierte la corriente del enchufe</strong> (alterna, 230 V) en la corriente <strong>continua</strong> de baja tensión que necesitan las piezas, y la <strong>reparte</strong> por sus cables.</p>
+    <p><strong>Dónde está</strong><br>En la parte <strong>inferior trasera</strong> de la caja, normalmente tapada por una cubierta. El cable del enchufe se conecta por detrás.</p>
+    <h4>Función: convertir la corriente en cuatro pasos</h4>
+    <figure class="figura"><img src="fig-37.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: convertir la corriente en cuatro pasos"></figure>
+    <h4>Función: repartir las tensiones de salida</h4>
+    <p><strong>+12 V</strong><br>Procesador, tarjeta gráfica, ventiladores, motores de discos. <strong>Casi toda la potencia.</strong></p>
+    <p><strong>¿Sabías que…?</strong><br>Las fuentes antiguas tenían un <strong>interruptor rojo</strong> para elegir 115 V o 230 V.<br>Las actuales tienen <strong>PFC activo</strong> y aceptan cualquier tensión entre <strong>100 y 240 V</strong> sin tocar nada.</p>
+    <p><strong>+5 V</strong><br>Electrónica de discos y SSD SATA, puertos USB.</p>
+    <p><strong>+3,3 V</strong><br>Memoria RAM, chips de la placa, SSD M.2.</p>
+    <p><strong>+5 V SB</strong><br>Sigue encendida con el PC apagado: encender con el botón o por red, cargar el móvil por USB.</p>
+    <p><strong>−12 V</strong><br>Herencia de equipos antiguos. Casi no se usa.<br>V = voltios. <strong>SB</strong> = standby (en espera).</p>
+    <h4>Partes de una fuente de alimentación</h4>
+    <figure class="figura"><img src="fig-38.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Partes de una fuente de alimentación"></figure>
+    <h4>Tipos según el formato</h4>
+    <p>Según <strong>el formato (norma, tamaño y forma)</strong></p>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Formato</th>
+<th>Características</th>
+<th>Situación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AT</strong></td>
+<td>Interruptor mecánico. El PC no se apagaba solo.</td>
+<td><strong>Obsoleta</strong></td>
+</tr>
+<tr>
+<td><strong>ATX / ATX12V 2.x</strong></td>
+<td>Se enciende desde la placa base. Mide 150 × 86 mm.</td>
+<td>Equipos de hace unos años</td>
+</tr>
+<tr>
+<td><strong>ATX 3.0 y 3.1</strong></td>
+<td>Tamaño ATX. Aguanta <strong>picos muy cortos de hasta el doble</strong> de su potencia. Trae el cable de 16 pines para gráficas.</td>
+<td><strong>Lo recomendado hoy</strong></td>
+</tr>
+<tr>
+<td><strong>ATX12VO</strong></td>
+<td>Solo da 12 V; la placa fabrica los 5 y 3,3 V.</td>
+<td>Poco extendida</td>
+</tr>
+<tr>
+<td><strong>SFX y SFX-L</strong></td>
+<td>Fuentes pequeñas.</td>
+<td>Cajas mini-ITX</td>
+</tr>
+<tr>
+<td><strong>TFX, Flex ATX</strong></td>
+<td>Estrechas y alargadas.</td>
+<td>PCs de oficina compactos</td>
+</tr>
+<tr>
+<td><strong>Formatos propios</strong></td>
+<td>Solo sirven en un modelo de una marca.</td>
+<td>HP, Dell, Lenovo</td>
+</tr>
+<tr>
+<td><strong>Fuente externa</strong></td>
+<td>Adaptador fuera de la caja. Por <strong>USB-C</strong> llega a 240 W.</td>
+<td>Portátiles y mini PC</td>
+</tr>
+</tbody>
+</table></div>
+    <h4>Tipos según los cables: la modularidad</h4>
+    <figure class="figura"><img src="fig-39.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Tipos según los cables: la modularidad"></figure>
+    <h4>Características: potencia y eficiencia (sello 80 PLUS)</h4>
+    <p><strong>Potencia (W)</strong>: lo máximo que puede dar de forma continua (450 W en oficina, hasta 1.000 W o más en gaming). <strong>Eficiencia (%)</strong>: la parte de la energía que llega a las piezas; el resto se pierde en calor.</p>
+    <p><strong>Recomendado</strong><br>Ofimática: <strong>Bronze</strong><br>Gama media y gaming: <strong>Gold</strong><br>Gama muy alta: <strong>Platinum o Titanium</strong><br><strong>Cybenetics</strong>: certificado más exigente. Mide la eficiencia (<strong>ETA</strong>) y el <strong>ruido</strong> (<strong>LAMBDA</strong>).<br>«Sin sello»: menos del 80 %. Suelen ser las fuentes <strong>genéricas</strong> de cajas baratas.</p>
+    <h4>Características: cuánto se consume del enchufe</h4>
+    <figure class="figura"><img src="fig-40.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Características: cuánto se consume del enchufe"></figure>
+    <h4>Características: protecciones y calidad</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Siglas</th>
+<th>Protección contra…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OVP</strong></td>
+<td>Tensión demasiado alta</td>
+</tr>
+<tr>
+<td><strong>UVP</strong></td>
+<td>Tensión demasiado baja</td>
+</tr>
+<tr>
+<td><strong>OCP</strong></td>
+<td>Demasiada corriente en una salida</td>
+</tr>
+<tr>
+<td><strong>OPP</strong></td>
+<td>Pedir más potencia de la que puede dar</td>
+</tr>
+<tr>
+<td><strong>SCP</strong></td>
+<td>Cortocircuitos</td>
+</tr>
+<tr>
+<td><strong>OTP</strong></td>
+<td>Sobrecalentamiento de la fuente</td>
+</tr>
+</tbody>
+</table></div>
+    <p><strong>Datos de calidad</strong></p>
+    <p><strong>Sello 80 PLUS</strong><br>Gold para gama media y gaming.</p>
+    <p><strong>Condensadores japoneses</strong><br>De 105 °C: duran más.</p>
+    <p><strong>Modo semipasivo</strong><br>El ventilador se para con poco consumo.</p>
+    <p><strong>Garantía larga</strong><br><em>OVP = Over Voltage Protection, etc. (siglas en inglés).</em><br>Las buenas: de 7 a 12 años.</p>
+    <h4>Nomenclatura: cómo leer el nombre de una fuente</h4>
+    <figure class="figura"><img src="fig-41.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer el nombre de una fuente"></figure>
+    <h4>Nomenclatura: cómo leer la etiqueta de la fuente</h4>
+    <figure class="figura"><img src="fig-42.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer la etiqueta de la fuente"></figure>
+    <h4>Elegir: ¿cuánta potencia necesito?</h4>
+    <figure class="figura"><img src="fig-43.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Elegir: ¿cuánta potencia necesito?"></figure>
+    <h4>Elegir, montar y usar la fuente con seguridad</h4>
+    <p><strong>Calidad primero</strong><br>Marca reconocida, <strong>80 PLUS</strong>, protecciones y garantía larga. Nunca una genérica.</p>
+    <p><strong>Potencia con margen</strong><br>Con la fórmula. Para gráficas actuales, norma <strong>ATX 3.x</strong>.</p>
+    <p><strong>Que quepa</strong><br>Formato (ATX, SFX…) y <strong>longitud</strong> máxima que admite la caja.</p>
+    <p><strong>Montaje</strong><br>Si la caja tiene rejilla y filtro abajo, ventilador <strong>hacia abajo</strong>. Cuatro tornillos detrás.</p>
+    <p><strong>Antes de tocar</strong><br><strong>Apagar el interruptor y desenchufar</strong> antes de manipular el interior.</p>
+    <p><strong>Nunca abrirla</strong><br>Sus condensadores guardan carga peligrosa aunque esté desenchufada. Si falla, <strong>se cambia entera</strong>.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Fuente de alimentación</strong></p>
+      <p><strong>Qué es</strong><br>Convierte la corriente <strong>alterna de 230 V</strong> en <strong>continua</strong> de 12, 5 y 3,3 V y la reparte. <strong>PSU</strong>.</p>
+      <p><strong>Función</strong><br>Filtra, rectifica, transforma y estabiliza. Casi toda la potencia sale por <strong>+12 V</strong>. La <strong>+5 V SB</strong> sigue con el PC apagado.</p>
+      <p><strong>Partes</strong><br>Carcasa, ventilador, conector de entrada, interruptor y conectores o cables de salida. Dentro, condensadores peligrosos.</p>
+      <p><strong>Tipos</strong><br>Por <strong>formato</strong>: AT, ATX, <strong>ATX 3.x</strong>, SFX, TFX, propios, externas. Por <strong>cables</strong>: no modular, semimodular, modular.</p>
+      <p><strong>Características</strong><br><strong>Potencia</strong> (W), <strong>eficiencia</strong> (80 PLUS Bronze, Gold…), consumo del enchufe = potencia ÷ eficiencia, <strong>protecciones</strong>.</p>
+      <p><strong>Nomenclatura</strong><br>Corsair <strong>RM850x</strong> · <strong>80 PLUS Gold</strong> · <strong>ATX 3.1</strong> · modular. Etiqueta: <strong>W = V × A</strong> (12 V × 70,8 A = 850 W).</p>
+      <p><strong>Elegir y montar</strong><br>(TDP + gráfica + 100 W) × 1,5. Calidad antes que precio. Desenchufar antes de tocar. <strong>Nunca abrirla</strong>.</p>
+    </div>
+    <h2 id="la-refrigeracion">4. La refrigeración</h2>
+    <p><em>Por qué hay que refrigerar, pasta térmica, disipadores, ventiladores y refrigeración líquida</em></p>
+    <h3 id="por-que-hay-que-refrigerar">¿Por qué hay que refrigerar?</h3>
+    <figure class="figura"><img src="fig-44.jpg" width="1200" height="490" loading="lazy" alt="Esquema: ¿Por qué hay que refrigerar?"></figure>
+    <h3 id="el-camino-del-calor-de-la-pieza-al-exterior">El camino del calor: de la pieza al exterior</h3>
+    <figure class="figura"><img src="fig-45.jpg" width="1200" height="490" loading="lazy" alt="Esquema: El camino del calor: de la pieza al exterior"></figure>
+    <h3 id="cuanto-calor-hay-que-sacar-el-tdp-y-los-datos-de-consumo">Cuánto calor hay que sacar: el TDP y los datos de consumo</h3>
+    <p><strong>TDP</strong> (potencia de diseño térmico): el calor que debe ser capaz de sacar el disipador, en vatios. Hoy se dan <strong>dos cifras</strong>: consumo normal y consumo máximo en turbo.</p>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Fabricante</th>
+<th>Consumo normal</th>
+<th>Consumo máximo en turbo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Intel</strong></td>
+<td>PBP (Processor Base Power)</td>
+<td>MTP (Maximum Turbo Power)</td>
+<td>Core Ultra 7 265K: 125 W / <strong>250 W</strong></td>
+</tr>
+<tr>
+<td><strong>AMD</strong></td>
+<td>TDP</td>
+<td>PPT (Package Power Tracking)</td>
+<td>Ryzen 7 9700X: 65 W / <strong>88 W</strong></td>
+</tr>
+</tbody>
+</table></div>
+    <p>Para elegir el disipador, fíjate en la <strong>cifra máxima</strong> (MTP o PPT).</p>
+    <h3 id="temperaturas-orientativas">Temperaturas orientativas</h3>
+    <figure class="figura"><img src="fig-46.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Temperaturas orientativas"></figure>
+    <h3 id="clasificacion-de-los-sistemas-de-refrigeracion">Clasificación de los sistemas de refrigeración</h3>
+    <figure class="figura"><img src="fig-47.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Clasificación de los sistemas de refrigeración"></figure>
+    <h3 id="pasta-termica">Pasta térmica</h3>
+    <p><em>También: compuesto térmico, material de interfaz térmica (TIM)</em></p>
+    <p><strong>Qué es</strong><br>Material que se pone <strong>entre el procesador y el disipador</strong> para que el calor pase bien de uno a otro.</p>
+    <p><strong>Dónde está</strong><br>En una capa muy fina sobre la tapa del procesador (y sobre el chip de la gráfica), debajo de la base del disipador.</p>
+    <h4>Función: rellenar los huecos que deja el aire</h4>
+    <figure class="figura"><img src="fig-48.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: rellenar los huecos que deja el aire"></figure>
+    <h4>Tipos de material térmico</h4>
+    <p>Según <strong>el material</strong></p>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Características</th>
+<th>Uso</th>
+<th>Situación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pasta de silicona o cerámica</strong></td>
+<td>No conduce la electricidad. Barata y segura.</td>
+<td>Procesadores y gráficas</td>
+<td><strong>La más común</strong></td>
+</tr>
+<tr>
+<td><strong>Pasta metálica</strong></td>
+<td>Con partículas de plata. Conduce algo mejor el calor.</td>
+<td>Gama alta</td>
+<td>Actual</td>
+</tr>
+<tr>
+<td><strong>Metal líquido</strong></td>
+<td>La mejor, pero <strong>conduce la electricidad</strong> y ataca el aluminio.</td>
+<td>Solo expertos</td>
+<td>Profesional</td>
+</tr>
+<tr>
+<td><strong>Almohadillas térmicas (pads)</strong></td>
+<td>Láminas blandas de varios grosores.</td>
+<td>VRAM, VRM y SSD</td>
+<td>Actual</td>
+</tr>
+<tr>
+<td><strong>Láminas de cambio de fase (PTM)</strong></td>
+<td>Se funden con el calor y duran años sin secarse.</td>
+<td>Portátiles y gráficas</td>
+<td>Actual</td>
+</tr>
+</tbody>
+</table></div>
+    <h4>Características de la pasta térmica</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Unidad</th>
+<th>Valores habituales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conductividad térmica</strong></td>
+<td>Cuánto calor deja pasar. Más, mejor.</td>
+<td>W/m·K</td>
+<td>4-9 (normal), más de 70 (metal líquido)</td>
+</tr>
+<tr>
+<td><strong>Conductividad eléctrica</strong></td>
+<td>Si puede provocar un cortocircuito.</td>
+<td>sí / no</td>
+<td>No en las normales; sí en metal líquido</td>
+</tr>
+<tr>
+<td><strong>Viscosidad</strong></td>
+<td>Lo espesa que es: si se extiende fácil.</td>
+<td>—</td>
+<td>Media</td>
+</tr>
+<tr>
+<td><strong>Duración</strong></td>
+<td>Años antes de secarse.</td>
+<td>años</td>
+<td>3-5 años (PTM: más)</td>
+</tr>
+<tr>
+<td><strong>Presentación</strong></td>
+<td>Cómo se vende.</td>
+<td>—</td>
+<td>Jeringa de 1-4 g, almohadilla, lámina</td>
+</tr>
+</tbody>
+</table></div>
+    <h4>Elegir y aplicar la pasta térmica</h4>
+    <p><strong>Quitar la pasta vieja</strong><br>Con papel sin pelusa y <strong>alcohol isopropílico</strong>.</p>
+    <p><strong>Poner una gota</strong><br>Del tamaño de un <strong>guisante</strong> en el centro.</p>
+    <p><strong>Colocar el disipador</strong><br>Recto, sin deslizarlo, y apretar los tornillos <strong>en cruz</strong>.</p>
+    <p><strong>Comprobar</strong><br>Medir la temperatura con <strong>HWiNFO</strong> o en la BIOS.</p>
+    <p><strong>Cuándo cambiarla</strong><br>Cada <strong>3-5 años</strong>, si las temperaturas suben sin motivo o siempre que se quita el disipador.</p>
+    <p><strong>Disipadores nuevos</strong><br>Muchos traen la pasta <strong>ya aplicada</strong>: no hace falta poner más.</p>
+    <p><strong>Para empezar</strong><br>Una pasta normal de <strong>silicona o cerámica</strong>: segura y suficiente.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Pasta térmica</strong></p>
+      <p><strong>Qué es</strong><br>Material que se pone entre el procesador y el disipador para que pase el calor.</p>
+      <p><strong>Función</strong><br>Rellena los <strong>huecos microscópicos</strong> con aire, que conduce muy mal el calor. Capa fina, no pegamento.</p>
+      <p><strong>Tipos</strong><br>Pasta de <strong>silicona o cerámica</strong>, metálica, <strong>metal líquido</strong> (conduce la electricidad), almohadillas y láminas PTM.</p>
+      <p><strong>Características</strong><br><strong>Conductividad térmica</strong> (W/m·K), si conduce la electricidad, viscosidad, duración y presentación.</p>
+      <p><strong>Elegir y montar</strong><br>Limpiar con alcohol isopropílico, gota del tamaño de un guisante, apretar en cruz y comprobar. Cambiar cada 3-5 años.</p>
+    </div>
+    <h3 id="disipador">Disipador</h3>
+    <p><em>También: disipador de calor, cooler (con ventilador)</em></p>
+    <p><strong>Qué es</strong><br>Pieza de metal con muchas <strong>aletas</strong> que <strong>recoge el calor</strong> de un chip y lo reparte en el aire. Con ventilador, forma la refrigeración <strong>por aire</strong>.</p>
+    <p><strong>Dónde está</strong><br>Atornillado <strong>sobre el procesador</strong>, con pasta térmica en medio. También hay disipadores en la gráfica, el chipset, los VRM y los SSD M.2.</p>
+    <h4>Función: llevar el calor desde la base hasta las aletas</h4>
+    <figure class="figura"><img src="fig-49.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: llevar el calor desde la base hasta las aletas"></figure>
+    <h4>Partes de un disipador de torre</h4>
+    <figure class="figura"><img src="fig-50.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Partes de un disipador de torre"></figure>
+    <h4>Tipos según tenga ventilador o no</h4>
+    <p>Según <strong>si lleva ventilador</strong></p>
+    <p><strong>Pasivo</strong><br>Solo metal, <strong>sin ventilador</strong>. El aire se mueve solo al calentarse o gracias a los ventiladores de la caja. <em>(Actual)</em><br><strong>Ventajas:</strong> silencio total y no se estropea.<br><strong>Límite:</strong> solo saca poco calor.<br><strong>Uso:</strong> chipset, SSD M.2, VRM, mini PC de bajo consumo.</p>
+    <p><strong>Activo</strong><br>Metal <strong>con ventilador</strong>, que obliga al aire a pasar entre las aletas. <em>(El más común)</em><br><strong>Ventajas:</strong> saca muchísimo más calor.<br><strong>Límite:</strong> hace algo de ruido y el ventilador se puede estropear.<br><strong>Uso:</strong> procesador, tarjeta gráfica, fuente.</p>
+    <h4>Tipos de disipador de procesador según la forma</h4>
+    <figure class="figura"><img src="fig-51.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Tipos de disipador de procesador según la forma"></figure>
+    <h4>Características de un disipador</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Unidad</th>
+<th>Valores habituales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Calor que disipa (TDP)</strong></td>
+<td>Calor máximo que puede sacar.</td>
+<td>W</td>
+<td>65 W (de serie) a 250 W o más</td>
+</tr>
+<tr>
+<td><strong>Altura</strong></td>
+<td>Si cabe en la caja.</td>
+<td>mm</td>
+<td>45 (perfil bajo) a 170 mm</td>
+</tr>
+<tr>
+<td><strong>Heatpipes</strong></td>
+<td>Cuántos tubos de calor lleva.</td>
+<td>número</td>
+<td>2 a 8</td>
+</tr>
+<tr>
+<td><strong>Ventiladores</strong></td>
+<td>Cuántos y de qué tamaño.</td>
+<td>mm</td>
+<td>1 o 2 de 120 o 140 mm</td>
+</tr>
+<tr>
+<td><strong>Sockets compatibles</strong></td>
+<td>Para qué procesadores tiene anclaje.</td>
+<td>—</td>
+<td>AM5, AM4, LGA1851, LGA1700</td>
+</tr>
+<tr>
+<td><strong>Ruido</strong></td>
+<td>Ruido del ventilador a tope.</td>
+<td>dBA</td>
+<td>20-35 dBA</td>
+</tr>
+<tr>
+<td><strong>Material</strong></td>
+<td>De qué está hecho.</td>
+<td>—</td>
+<td>Base de cobre, aletas de aluminio</td>
+</tr>
+</tbody>
+</table></div>
+    <h4>Nomenclatura: cómo leer la ficha de un disipador</h4>
+    <figure class="figura"><img src="fig-52.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer la ficha de un disipador"></figure>
+    <h4>Elegir y montar un disipador</h4>
+    <p><strong>Según el calor</strong><br>Que su TDP supere la <strong>cifra máxima</strong> del procesador (MTP o PPT).</p>
+    <p><strong>Altura</strong><br>Menor que la <strong>altura máxima</strong> de disipador de la caja.</p>
+    <p><strong>Espacio con la RAM</strong><br>Los de doble torre pueden <strong>chocar</strong> con memorias altas.</p>
+    <p><strong>Anclaje</strong><br>Que traiga el anclaje de <strong>tu socket</strong>. Si no, pedirlo al fabricante.</p>
+    <p><strong>Orientación</strong><br>El aire debe ir de <strong>delante hacia atrás</strong>, hacia el ventilador trasero.</p>
+    <p><strong>Montaje</strong><br>Pasta, colocarlo recto y apretar en <strong>cruz</strong>. Conectar su ventilador.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Disipador</strong></p>
+      <p><strong>Qué es</strong><br>Pieza de metal con aletas que recoge el calor de un chip y lo reparte en el aire.</p>
+      <p><strong>Función</strong><br>Base (absorbe) → <strong>heatpipes</strong> (transportan) → <strong>aletas</strong> (reparten) → aire (se lo lleva).</p>
+      <p><strong>Partes</strong><br>Base, heatpipes, aletas, ventilador y anclaje para el socket.</p>
+      <p><strong>Tipos</strong><br><strong>Pasivo</strong> o <strong>activo</strong>. De serie, de perfil bajo, de <strong>torre</strong> y de doble torre.</p>
+      <p><strong>Características</strong><br>TDP (W), <strong>altura</strong> (mm), heatpipes, ventiladores, <strong>sockets</strong> compatibles, ruido (dBA), material.</p>
+      <p><strong>Nomenclatura</strong><br>Arctic <strong>Freezer 36</strong> · torre · 4 heatpipes · 2 × 120 mm · <strong>159 mm</strong> · AM5 / LGA1851.</p>
+      <p><strong>Elegir y montar</strong><br>TDP mayor que la cifra máxima del procesador. Comprobar altura, RAM y socket. Aire de delante hacia atrás.</p>
+    </div>
+    <h3 id="ventiladores">Ventiladores</h3>
+    <p><em>También: fan, ventilador de caja</em></p>
+    <p><strong>Qué es</strong><br>Hélice movida por un pequeño motor eléctrico que <strong>mueve el aire</strong> para llevarse el calor.</p>
+    <p><strong>Dónde está</strong><br>En el disipador del procesador, en la gráfica, dentro de la fuente y en la <strong>caja</strong>: delante, arriba y detrás.</p>
+    <h4>Función: crear un flujo de aire por la caja</h4>
+    <figure class="figura"><img src="fig-53.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: crear un flujo de aire por la caja"></figure>
+    <h4>Partes de un ventilador</h4>
+    <figure class="figura"><img src="fig-54.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Partes de un ventilador"></figure>
+    <h4>Tipos de ventilador</h4>
+    <figure class="figura"><img src="fig-55.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Tipos de ventilador"></figure>
+    <h4>Características de un ventilador</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Valores típicos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño</strong></td>
+<td>Más grande = más aire con menos ruido.</td>
+<td>80, 92, <strong>120</strong>, <strong>140</strong> y 200 mm</td>
+</tr>
+<tr>
+<td><strong>Velocidad</strong></td>
+<td>Revoluciones por minuto (rpm).</td>
+<td>500-2.000 rpm</td>
+</tr>
+<tr>
+<td><strong>Caudal</strong></td>
+<td>Cuánto aire mueve (CFM).</td>
+<td>40-90 CFM</td>
+</tr>
+<tr>
+<td><strong>Presión estática</strong></td>
+<td>Fuerza para empujar aire a través de radiadores y filtros.</td>
+<td>1-4 mm H₂O</td>
+</tr>
+<tr>
+<td><strong>Ruido</strong></td>
+<td>Cuanto menos, mejor (dBA).</td>
+<td>15-35 dBA</td>
+</tr>
+<tr>
+<td><strong>Rodamiento</strong></td>
+<td>Pieza que permite girar.</td>
+<td>Casquillo, bolas, fluidodinámico (FDB)</td>
+</tr>
+</tbody>
+</table></div>
+    <p>Gira <strong>despacio</strong> con el equipo frío y <strong>más rápido</strong> cuando se calienta. Se ajusta en la <strong>BIOS</strong> o con programas.</p>
+    <h4>Nomenclatura: cómo leer la ficha de un ventilador</h4>
+    <figure class="figura"><img src="fig-56.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer la ficha de un ventilador"></figure>
+    <h4>Elegir, montar y mantener los ventiladores</h4>
+    <p><strong>Mirar la flecha</strong><br>Las flechas del marco indican <strong>hacia dónde</strong> sale el aire.</p>
+    <p><strong>Delante entran, detrás salen</strong><br>Frontal: <strong>meten</strong> aire. Trasera y techo: lo <strong>sacan</strong>.</p>
+    <p><strong>Presión positiva</strong><br>Algo más de aire entrando que saliendo, <strong>con filtros</strong>.</p>
+    <p><strong>Curvas en la BIOS</strong><br>Que giren despacio en reposo y aceleren con la temperatura.</p>
+    <p><strong>Limpiar el polvo</strong><br>Filtros, aspas y disipadores cada pocos meses.</p>
+    <p><strong>Sujetar las aspas</strong><br>Al soplar, para no dañar el rodamiento ni la placa.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Ventiladores</strong></p>
+      <p><strong>Qué es</strong><br>Hélice con motor eléctrico que mueve el aire. En disipadores, gráfica, fuente y caja.</p>
+      <p><strong>Función</strong><br>Crea un <strong>flujo de aire</strong>: frío entra por delante y abajo, caliente sale por detrás y arriba. Mejor <strong>presión positiva</strong>.</p>
+      <p><strong>Partes</strong><br>Motor, aspas, marco con flechas, rodamiento y cable de 3 o 4 pines.</p>
+      <p><strong>Tipos</strong><br>Por <strong>tamaño</strong>: 80 a 200 mm (<strong>120</strong> y <strong>140</strong> los comunes). Por <strong>control</strong>: DC o <strong>PWM</strong>. Por <strong>diseño</strong>: flujo o presión.</p>
+      <p><strong>Características</strong><br>Tamaño (mm), velocidad (<strong>rpm</strong>), caudal (<strong>CFM</strong>), presión (mm H₂O), ruido (<strong>dBA</strong>), rodamiento.</p>
+      <p><strong>Nomenclatura</strong><br>120 mm · PWM · 200-1.800 rpm · 56 CFM · 2,2 mm H₂O · 22 dBA · FDB · ARGB.</p>
+      <p><strong>Elegir y montar</strong><br>Mirar la flecha, delante entran y detrás salen, curvas en la BIOS, limpiar sujetando las aspas.</p>
+    </div>
+    <h3 id="refrigeracion-liquida">Refrigeración líquida</h3>
+    <p><em>También: refrigeración por agua, AIO (All In One)</em></p>
+    <p><strong>Qué es</strong><br>Sistema que usa un <strong>líquido</strong> para llevar el calor del procesador hasta un <strong>radiador</strong>, donde los ventiladores lo expulsan.</p>
+    <p><strong>Dónde está</strong><br>El <strong>bloque</strong> va sobre el procesador; el <strong>radiador</strong>, en el techo o el frontal de la caja. Los dos se unen con dos tubos.</p>
+    <h4>Función: un circuito cerrado de líquido</h4>
+    <figure class="figura"><img src="fig-57.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Función: un circuito cerrado de líquido"></figure>
+    <h4>Partes de la refrigeración líquida</h4>
+    <p><strong>Bloque</strong><br>Pieza de cobre que se pone sobre el procesador. El líquido pasa por dentro.</p>
+    <p><strong>Bomba</strong><br>Mueve el líquido. En los kits AIO va dentro del bloque.</p>
+    <p><strong>Tubos</strong><br>Llevan el líquido del bloque al radiador y de vuelta.</p>
+    <p><strong>Radiador</strong><br>Tubos finos y aletas por los que pasa el aire de los ventiladores.</p>
+    <p><strong>Ventiladores</strong><br>Van atornillados al radiador. De presión estática.</p>
+    <p><strong>Líquido</strong><br>Agua con aditivos contra la corrosión y las algas.</p>
+    <h4>Tipos de refrigeración líquida</h4>
+    <figure class="figura"><img src="fig-58.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Tipos de refrigeración líquida"></figure>
+    <h4>Características de una refrigeración líquida AIO</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato</th>
+<th>Qué indica</th>
+<th>Unidad</th>
+<th>Valores habituales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tamaño del radiador</strong></td>
+<td>Ventiladores que caben. Más, más calor.</td>
+<td>mm</td>
+<td>120, 240, 280, 360, 420</td>
+</tr>
+<tr>
+<td><strong>Grosor del radiador</strong></td>
+<td>Más grueso enfría más, pero ocupa más.</td>
+<td>mm</td>
+<td>27-38 mm</td>
+</tr>
+<tr>
+<td><strong>Velocidad de la bomba</strong></td>
+<td>Lo rápido que mueve el líquido.</td>
+<td>rpm</td>
+<td>800-3.000 rpm</td>
+</tr>
+<tr>
+<td><strong>Longitud de los tubos</strong></td>
+<td>Hasta dónde llega el radiador.</td>
+<td>mm</td>
+<td>400 mm aprox.</td>
+</tr>
+<tr>
+<td><strong>Sockets compatibles</strong></td>
+<td>Procesadores que admite.</td>
+<td>—</td>
+<td>AM5, LGA1851…</td>
+</tr>
+<tr>
+<td><strong>Ruido</strong></td>
+<td>Bomba y ventiladores.</td>
+<td>dBA</td>
+<td>20-35 dBA</td>
+</tr>
+<tr>
+<td><strong>Extras</strong></td>
+<td>Iluminación, pantalla en el bloque.</td>
+<td>—</td>
+<td>ARGB, pantalla LCD</td>
+</tr>
+</tbody>
+</table></div>
+    <h4>Nomenclatura: cómo leer el nombre de una AIO</h4>
+    <figure class="figura"><img src="fig-59.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer el nombre de una AIO"></figure>
+    <h4>Elegir y montar una refrigeración líquida</h4>
+    <p><strong>Radiador más alto que la bomba</strong><br>Por ejemplo, en el <strong>techo</strong> de la caja. Así las <strong>burbujas de aire</strong> se quedan en el radiador y no en la bomba, que haría ruido y se estropearía.</p>
+    <p><strong>Cuándo elegirla</strong><br>Procesadores de <strong>más de 150-200 W</strong> en turbo, o por estética.</p>
+    <p><strong>Que quepa</strong><br>La caja debe admitir el radiador <strong>en ese sitio</strong> (techo o frente) y su grosor.</p>
+    <p><strong>Vida útil</strong><br>Unos <strong>5-7 años</strong>: la bomba se acaba gastando.<br><strong>¿Sabías que…?</strong> Los centros de datos de IA <strong>sumergen los servidores</strong> en un líquido que no conduce la electricidad. Los récords de overclocking se hacen con <strong>nitrógeno líquido</strong> (casi −200 °C).</p>
+    <p><strong>Conexión</strong><br>La bomba se conecta a su toma de la placa (tema de conectores).</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Refrigeración líquida</strong></p>
+      <p><strong>Qué es</strong><br>Sistema que usa un <strong>líquido</strong> para llevar el calor del procesador a un <strong>radiador</strong>.</p>
+      <p><strong>Función</strong><br>Circuito cerrado: el bloque recoge el calor, la <strong>bomba</strong> lo mueve, el <strong>radiador</strong> lo enfría y vuelve.</p>
+      <p><strong>Partes</strong><br>Bloque, bomba, tubos, radiador, ventiladores y líquido refrigerante.</p>
+      <p><strong>Tipos</strong><br><strong>AIO</strong> (kit cerrado, lo habitual) o <strong>personalizada</strong>. Radiadores de 120, 240, 280, <strong>360</strong> y 420 mm.</p>
+      <p><strong>Características</strong><br>Tamaño y grosor del radiador (mm), velocidad de bomba (rpm), tubos, sockets, ruido, extras.</p>
+      <p><strong>Nomenclatura</strong><br>Arctic <strong>Liquid Freezer III 360</strong> A-RGB: el número es el tamaño del radiador.</p>
+      <p><strong>Elegir y montar</strong><br>Para CPU muy potentes. Radiador <strong>más alto que la bomba</strong>. Comprobar sitio en la caja. Vida de 5-7 años.</p>
+    </div>
+    <h3 id="mantenimiento-de-la-refrigeracion">Mantenimiento de la refrigeración</h3>
+    <p><strong>Limpiar el polvo</strong><br>De filtros, ventiladores y disipadores cada pocos meses, con aire comprimido o soplador.</p>
+    <p><strong>Sujetar las aspas</strong><br>Si giran muy rápido al soplar, pueden <strong>generar corriente</strong> y dañar la placa, y se estropea el rodamiento.</p>
+    <p><strong>Cambiar la pasta</strong><br>Cada <strong>3-5 años</strong> o si las temperaturas suben sin motivo.</p>
+    <p><strong>Revisar ventiladores y bomba</strong><br>Que todos giran y no hacen ruidos raros.</p>
+    <h2 id="la-caja">5. La caja</h2>
+    <p><em>Funciones, partes, formatos, materiales y medidas de compatibilidad</em></p>
+    <h3 id="caja">Caja</h3>
+    <p><em>También: chasis, torre, carcasa</em></p>
+    <p><strong>Qué es</strong><br>Estructura que <strong>sujeta, protege y refrigera</strong> todos los componentes internos del ordenador.</p>
+    <p><strong>Dónde está</strong><br>Es el exterior del ordenador: todas las demás piezas van atornilladas <strong>dentro</strong> de ella.</p>
+    <h4>Función: qué hace la caja</h4>
+    <p><strong>Sujetar</strong><br>Cada pieza en su sitio, atornillada.</p>
+    <p><strong>Proteger</strong><br>De golpes, polvo y líquidos.</p>
+    <p><strong>Aislar</strong><br>La chapa metálica frena las interferencias electromagnéticas.</p>
+    <p><strong>Refrigerar</strong><br>Guía el aire frío hacia las piezas y saca el caliente.</p>
+    <p><strong>Reducir el ruido</strong><br>En cajas con paneles insonorizados.</p>
+    <p><strong>Dar acceso</strong><br>A los botones y puertos frontales.</p>
+    <h4>Partes de una caja</h4>
+    <figure class="figura"><img src="fig-60.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Partes de una caja"></figure>
+    <h4>Tipos según el formato</h4>
+    <figure class="figura"><img src="fig-61.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Tipos según el formato"></figure>
+    <h4>Tipos según el material y el diseño</h4>
+    <p>Según <strong>el material</strong></p>
+    <p>Según <strong>el diseño interior</strong></p>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Material</th>
+<th>Ventajas</th>
+<th>Inconvenientes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Acero</strong></td>
+<td>Resistente y barato.</td>
+<td>Pesado.</td>
+</tr>
+<tr>
+<td><strong>Aluminio</strong></td>
+<td>Ligero, disipa bien el calor, elegante.</td>
+<td>Más caro, se abolla.</td>
+</tr>
+<tr>
+<td><strong>Cristal templado</strong></td>
+<td>Muestra el interior.</td>
+<td>Pesado, se puede romper.</td>
+</tr>
+<tr>
+<td><strong>Plástico</strong></td>
+<td>Barato. Se usa en frontales.</td>
+<td>Poco resistente.</td>
+</tr>
+<tr>
+<td><strong>Malla (mesh)</strong></td>
+<td>Deja pasar mucho aire.</td>
+<td>Deja pasar algo de polvo y ruido.</td>
+</tr>
+</tbody>
+</table></div>
+    <p><strong>Clásica</strong><br>Fuente abajo y cables por detrás de la bandeja.</p>
+    <p><strong>Pecera</strong><br>Cristal en el frontal y el lateral para ver el interior.</p>
+    <p><strong>Dos cámaras</strong><br>Fuente y cables en un compartimento detrás de la placa.</p>
+    <p><strong>Conectores ocultos</strong><br>Para placas con los conectores por detrás: no se ve ningún cable.</p>
+    <h4>Características: las medidas de la ficha técnica</h4>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Dato de la ficha</th>
+<th>Qué se comprueba</th>
+<th>Unidad</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Formato de placa</strong></td>
+<td>Que la placa base quepa.</td>
+<td>—</td>
+<td>ATX, micro-ATX, mini-ITX</td>
+</tr>
+<tr>
+<td><strong>Longitud máxima de la gráfica</strong></td>
+<td>Que quepa la tarjeta gráfica.</td>
+<td>mm</td>
+<td>380 mm</td>
+</tr>
+<tr>
+<td><strong>Altura máxima del disipador</strong></td>
+<td>Que quepa el disipador de aire.</td>
+<td>mm</td>
+<td>165 mm</td>
+</tr>
+<tr>
+<td><strong>Radiadores admitidos</strong></td>
+<td>Si cabe una refrigeración líquida y dónde.</td>
+<td>mm</td>
+<td>360 arriba, 280 delante</td>
+</tr>
+<tr>
+<td><strong>Longitud máxima de la fuente</strong></td>
+<td>Las fuentes potentes son más largas.</td>
+<td>mm</td>
+<td>200 mm</td>
+</tr>
+<tr>
+<td><strong>Bahías</strong></td>
+<td>Cuántos discos se pueden poner.</td>
+<td>número</td>
+<td>2 × 3,5" + 2 × 2,5"</td>
+</tr>
+<tr>
+<td><strong>Ventiladores incluidos</strong></td>
+<td>Si hay que comprarlos aparte.</td>
+<td>número y mm</td>
+<td>3 × 120 mm</td>
+</tr>
+<tr>
+<td><strong>Puertos frontales</strong></td>
+<td>Qué se puede conectar delante.</td>
+<td>—</td>
+<td>2 USB-A, 1 USB-C, audio</td>
+</tr>
+</tbody>
+</table></div>
+    <h4>Nomenclatura: cómo leer la ficha de una caja</h4>
+    <figure class="figura"><img src="fig-62.jpg" width="1200" height="490" loading="lazy" alt="Esquema: Nomenclatura: cómo leer la ficha de una caja"></figure>
+    <h4>Elegir y montar en una caja</h4>
+    <p><strong>¿Cabe todo?</strong><br>Comparar <strong>placa, gráfica, disipador, radiador y fuente</strong> con la ficha.</p>
+    <p><strong>Sin fuente incluida</strong><br>Las que la traen suelen llevar una <strong>genérica</strong> de mala calidad.</p>
+    <p><strong>Frontal de malla</strong><br>Deja entrar más aire que un frontal cerrado de cristal.</p>
+    <p><strong>Filtros antipolvo</strong><br>Que se <strong>quiten fácil</strong> para limpiarlos.</p>
+    <p><strong>Espacio para cables</strong><br>Detrás de la bandeja, con agujeros y bridas.</p>
+    <p><strong>Montar con separadores</strong><br>Los separadores (standoffs) evitan que la placa toque la chapa.</p>
+    <div class="nota">
+      <p><strong>Ficha resumen: Caja</strong></p>
+      <p><strong>Qué es</strong><br>Estructura que <strong>sujeta, protege y refrigera</strong> los componentes. Chasis o torre.</p>
+      <p><strong>Función</strong><br>Sujetar, proteger, aislar de interferencias, refrigerar, reducir el ruido y dar acceso a puertos.</p>
+      <p><strong>Partes</strong><br>Bandeja con separadores, bahías, ranuras traseras, cubierta de la fuente, ventiladores, filtros y panel frontal.</p>
+      <p><strong>Tipos</strong><br>Por <strong>formato</strong>: torre completa, <strong>semitorre</strong>, minitorre, SFF, sobremesa, mini PC. Por <strong>material</strong> y <strong>diseño</strong>.</p>
+      <p><strong>Características</strong><br>Formato de placa, longitud de <strong>gráfica</strong>, altura de <strong>disipador</strong>, radiadores, fuente, bahías, ventiladores.</p>
+      <p><strong>Nomenclatura</strong><br>Semitorre <strong>ATX</strong> · cristal · 3 × 120 mm · <strong>GPU ≤ 400 mm</strong> · <strong>CPU ≤ 165 mm</strong> · radiador 360 mm.</p>
+      <p><strong>Elegir y montar</strong><br>Comprobar que todo cabe. Mejor sin fuente incluida. Frontal de malla, filtros y espacio para cables.</p>
+    </div>
+    <h2 id="otros-componentes">6. Otros componentes</h2>
+    <p><em>El chip de seguridad TPM y otros elementos internos</em></p>
+    <h3 id="chip-tpm">Chip TPM</h3>
+    <p><em>Trusted Platform Module (módulo de plataforma segura)</em></p>
+    <p><strong>Qué es</strong><br>Pequeño <strong>chip de seguridad</strong> que guarda de forma protegida las <strong>claves de cifrado</strong> y comprueba que nadie ha modificado el arranque del ordenador.</p>
+    <p><strong>Dónde está</strong><br>Hoy casi siempre <strong>dentro del procesador</strong>. En algunas placas, como un <strong>módulo</strong> pequeño pinchado en la placa base.</p>
+    <h4>Función: para qué sirve el TPM</h4>
+    <p><strong>Cifrar el disco</strong><br>Con <strong>BitLocker</strong>: si roban el disco, no se pueden leer los datos en otro ordenador.</p>
+    <p><strong>Arranque seguro</strong><br><strong>Secure Boot</strong> impide que arranque un sistema modificado por un virus.</p>
+    <p><strong>Windows Hello</strong><br>Guarda de forma segura el <strong>PIN</strong>, la <strong>huella</strong> o la <strong>cara</strong>.<br><strong>Windows 11 exige TPM 2.0.</strong> Desde que Windows 10 dejó de recibir actualizaciones (<strong>14 de octubre de 2025</strong>), este requisito decide si un PC antiguo se puede actualizar.</p>
+    <h4>Tipos de TPM</h4>
+    <p>Según <strong>dónde está</strong></p>
+    <p><strong>TPM físico (dTPM)</strong><br>Un <strong>módulo pequeño</strong> que se pincha en un conector de la placa base. <em>(Poco uso)</em><br><strong>Uso:</strong> algunas placas y equipos de empresa.</p>
+    <p><strong>TPM por firmware (fTPM)</strong><br><strong>Dentro del procesador</strong>. Intel lo llama <strong>PTT</strong> y AMD <strong>fTPM</strong>. <em>(El más común)</em><br>A veces hay que <strong>activarlo en la BIOS</strong>.<br><strong>Uso:</strong> casi todos los PC actuales.</p>
+    <p><strong>Microsoft Pluton</strong><br>Chip de seguridad integrado en algunos procesadores recientes. Más difícil de atacar. <em>(Actual)</em><br><strong>Uso:</strong> portátiles y equipos nuevos.</p>
+    <h4>Comprobar y activar el TPM</h4>
+    <p><strong>Compruébalo en tu ordenador</strong><br>Pulsa <strong>Windows + R</strong>, escribe <strong>tpm.msc</strong> y pulsa Intro. Si aparece «<strong>Versión de especificación: 2.0</strong>», el equipo lo tiene.<br>Ejecutar</p>
+    <p><strong>Abrir: tpm.msc</strong></p>
+    <p><strong>Si no aparece: activarlo en la BIOS</strong></p>
+    <ul>
+<li>Entrar en la BIOS/UEFI (tecla <strong>Supr</strong> o <strong>F2</strong> al encender).</li>
+<li>Buscar <strong>Intel PTT</strong> o <strong>AMD fTPM</strong> (suele estar en Seguridad o Avanzado) y activarlo.</li>
+<li>Guardar y reiniciar. Volver a comprobar con <strong>tpm.msc</strong>.</li>
+</ul>
+    <div class="nota">
+      <p><strong>Ficha resumen: Chip TPM</strong></p>
+      <p><strong>Qué es</strong><br>Chip de seguridad que guarda <strong>claves de cifrado</strong> y vigila el arranque.</p>
+      <p><strong>Función</strong><br>Cifrado del disco (<strong>BitLocker</strong>), arranque seguro (<strong>Secure Boot</strong>), Windows Hello. <strong>Windows 11 exige TPM 2.0.</strong></p>
+      <p><strong>Tipos</strong><br>Físico (dTPM), <strong>por firmware</strong> (Intel PTT, AMD fTPM, el más común) y Microsoft Pluton.</p>
+      <p><strong>Elegir y montar</strong><br>Comprobar con <strong>tpm.msc</strong>. Si no aparece, activar PTT o fTPM en la BIOS.</p>
+    </div>
+    <h3 id="otros-elementos-internos">Otros elementos internos</h3>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Qué es y para qué sirve</th>
+<th>Situación hoy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concentrador (hub)</strong></td>
+<td>Placa pequeña que permite controlar muchos ventiladores o tiras de luz a la vez desde un programa.</td>
+<td>Habitual en equipos con muchos ventiladores</td>
+</tr>
+<tr>
+<td><strong>Iluminación RGB y ARGB</strong></td>
+<td>LED decorativos. <strong>RGB</strong>: todos del mismo color. <strong>ARGB</strong>: cada LED de un color. No mejora el rendimiento.</td>
+<td>Muy extendida</td>
+</tr>
+<tr>
+<td><strong>Pila de la placa (CMOS)</strong></td>
+<td>Mantiene la hora y la configuración de la BIOS. Ya la estudiaste.</td>
+<td>En todos los equipos</td>
+</tr>
+<tr>
+<td><strong>Altavoz interno (buzzer)</strong></td>
+<td>Emite los pitidos de error del arranque.</td>
+<td>Muchas placas usan luces o códigos</td>
+</tr>
+<tr>
+<td><strong>Lector de tarjetas interno</strong></td>
+<td>Lector SD en una bahía frontal.</td>
+<td><strong>En desuso</strong></td>
+</tr>
+<tr>
+<td><strong>Pantallas internas</strong></td>
+<td>Muestran temperaturas o imágenes en la caja o el bloque de la líquida.</td>
+<td>Gama alta</td>
+</tr>
+<tr>
+<td><strong>Soporte de la gráfica</strong></td>
+<td>Pata o escuadra que sujeta la tarjeta para que no se doble.</td>
+<td>Gráficas grandes</td>
+</tr>
+</tbody>
+</table></div>
+    <h2 id="que-ha-cambiado">Qué ha cambiado desde el libro</h2>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>En el libro (2012)</th>
+<th>En 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ranuras AGP y PCI</td>
+<td>Solo PCI Express 4.0 y 5.0</td>
+</tr>
+<tr>
+<td>PCIe 3.0, la más rápida</td>
+<td>PCIe 5.0 en PC; 6.0 y 7.0 en servidores</td>
+</tr>
+<tr>
+<td>Tarjetas PCIe «sin apagar»</td>
+<td>En un PC: apagar y desenchufar siempre</td>
+</tr>
+<tr>
+<td>Varias gráficas (SLI, CrossFire)</td>
+<td>Una sola gráfica</td>
+</tr>
+<tr>
+<td>Salidas VGA y DVI</td>
+<td>HDMI y DisplayPort</td>
+</tr>
+<tr>
+<td>Gráficas sin IA ni trazado de rayos</td>
+<td>Trazado de rayos, DLSS / FSR / XeSS</td>
+</tr>
+<tr>
+<td>Tarjeta de sonido interna</td>
+<td>Sonido integrado; externas USB para grabar</td>
+</tr>
+<tr>
+<td>Red de 100 Mb/s o 1 Gb/s</td>
+<td>Red de 2,5 Gb/s y Wi-Fi 6E o 7 integrados</td>
+</tr>
+<tr>
+<td>Módem, sintonizadora TV, FireWire</td>
+<td>Desaparecidos</td>
+</tr>
+</tbody>
+</table></div>
+    <div class="tabla"><table>
+
+<thead>
+<tr>
+<th>En el libro (2012)</th>
+<th>En 2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disco duro como disco principal</td>
+<td>SSD NVMe como disco principal</td>
+</tr>
+<tr>
+<td>Discos IDE</td>
+<td>SATA (HDD y SSD 2,5") y NVMe (M.2)</td>
+</tr>
+<tr>
+<td>Disquetera, lector de CD/DVD</td>
+<td>Desaparecidos; unidad externa USB</td>
+</tr>
+<tr>
+<td>Fuentes AT, interruptor 115/230 V</td>
+<td>ATX 3.x con PFC activo, 80 PLUS y protecciones</td>
+</tr>
+<tr>
+<td>TDP como único dato</td>
+<td>PBP / MTP (Intel) y TDP / PPT (AMD)</td>
+</tr>
+<tr>
+<td>Refrigeración por aire</td>
+<td>Aire o líquida AIO, muy extendida</td>
+</tr>
+<tr>
+<td>Cajas con bahías de 5,25"</td>
+<td>Cristal, frontal de malla, sin bahías de 5,25"</td>
+</tr>
+<tr>
+<td>(No aparece)</td>
+<td>Chip TPM 2.0, obligatorio para Windows 11</td>
+</tr>
+</tbody>
+</table></div>
+    <h2 id="glosario">Glosario</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Término</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td>Carril (lane)</td><td>Conexión independiente de PCI Express. x16 = 16 carriles.</td></tr>
+        <tr><td>NVMe</td><td>Protocolo rápido de los SSD que usan PCIe.</td></tr>
+        <tr><td>GPU</td><td>Procesador gráfico de la tarjeta gráfica.</td></tr>
+        <tr><td>TBW</td><td>Terabytes que se pueden escribir en un SSD antes de gastarse.</td></tr>
+        <tr><td>VRAM</td><td>Memoria propia de la tarjeta gráfica (GDDR6, GDDR7).</td></tr>
+        <tr><td>80 PLUS</td><td>Sello que certifica la eficiencia de una fuente.</td></tr>
+        <tr><td>Códec de audio</td><td>Chip de sonido integrado en la placa.</td></tr>
+        <tr><td>Heatpipe</td><td>Tubo de calor con líquido dentro que lleva el calor a las aletas.</td></tr>
+        <tr><td>Dirección MAC</td><td>Número único de 48 bits de cada tarjeta de red.</td></tr>
+        <tr><td>Thermal throttling</td><td>Bajada de velocidad de una pieza por exceso de calor.</td></tr>
+        <tr><td>Sector</td><td>Trozo mínimo de una pista de un disco duro (4.096 bytes).</td></tr>
+        <tr><td>AIO</td><td>Refrigeración líquida cerrada y ya montada.</td></tr>
+        <tr><td>NAND</td><td>Memoria flash de los SSD y pendrives.</td></tr>
+        <tr><td>TPM</td><td>Chip de seguridad que guarda claves de cifrado.</td></tr>
+      </tbody>
+    </table></div>
+    <h2 id="ideas-clave">Ideas clave</h2>
+    <figure class="figura"><img src="fig-63.jpg" width="1200" height="675" loading="lazy" alt="Esquema: Ideas clave"></figure>
+  </main>
+  <footer class="contenedor pie">Materiales de uso educativo.</footer>
+</body>
+</html>
