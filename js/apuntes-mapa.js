@@ -21,6 +21,10 @@ window.MAPA_APUNTES = [
         { slug: 'el-chipset', tipo: 'Apuntes', titulo: 'El chipset de la placa base' },
         { slug: 'actividades-chipset', tipo: 'Actividades', titulo: 'Actividades sobre el chipset' },
         { slug: 'test-chipset', tipo: 'Test', titulo: 'Test de repaso' }
+      ] },
+      { slug: 'tema-5', num: 5, titulo: 'Componentes internos del PC', materiales: [
+        { slug: 'componentes-internos', tipo: 'Apuntes', titulo: 'Componentes internos de un ordenador' },
+        { slug: 'test-componentes-internos', tipo: 'Test', titulo: 'Test de repaso' }
       ] }
     ]
   },
