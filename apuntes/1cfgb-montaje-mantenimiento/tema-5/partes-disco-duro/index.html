@@ -28,7 +28,7 @@
     <p class="entradilla">Arrastra cada parte a su hueco en el dibujo del disco duro. En móvil o tableta también puedes tocar una parte y después tocar el hueco. Cuando aciertes, la parte se queda fija y aparece una explicación de su función.</p>
     <div class="actividad">
       <div class="lamina">
-        <img src="disco-duro.jpg" alt="Dibujo de un disco duro abierto con sus partes señaladas: platos, motor del eje, cabezal, brazo actuador, una pista, un sector, la carcasa y el conector SATA" width="1100" height="1223">
+        <img src="disco-duro.jpg" alt="Dibujo de un disco duro abierto con sus partes señaladas: platos, motor del eje, cabezal, brazo actuador, imán del actuador, una pista, un sector, la carcasa y el conector SATA" width="1100" height="1223">
           <div class="zona" data-id="disco" aria-label="Hueco vacío" style="left:26.943%;top:60.334%;width:16.0%;height:5.0%"></div>
           <div class="zona" data-id="sata" aria-label="Hueco vacío" style="left:43.169%;top:92.600%;width:16.0%;height:5.0%"></div>
           <div class="zona" data-id="carcasa" aria-label="Hueco vacío" style="left:83.500%;top:77.191%;width:16.0%;height:5.0%"></div>
@@ -37,17 +37,19 @@
           <div class="zona" data-id="pista" aria-label="Hueco vacío" style="left:11.836%;top:5.173%;width:16.0%;height:5.0%"></div>
           <div class="zona" data-id="brazo" aria-label="Hueco vacío" style="left:80.168%;top:34.043%;width:16.0%;height:5.0%"></div>
           <div class="zona" data-id="sector" aria-label="Hueco vacío" style="left:65.200%;top:4.482%;width:16.0%;height:5.0%"></div>
+          <div class="zona" data-id="iman" aria-label="Hueco vacío" style="left:83.500%;top:47.796%;width:16.0%;height:5.0%"></div>
       </div>
       <div class="panel">
         <div class="banco" aria-label="Partes del disco duro">
           <div class="ficha" data-id="disco" data-info="Plato de metal o cristal cubierto de material magnético donde se guardan los datos, por sus dos caras. Un disco duro puede tener varios platos, uno encima de otro.">Disco (plato)</div>
           <div class="ficha" data-id="sata" data-info="Conector por el que el disco se comunica con la placa base (SATA III, 6 Gb/s). A su lado va el conector de alimentación SATA, que viene de la fuente.">SATA</div>
           <div class="ficha" data-id="carcasa" data-info="Caja metálica cerrada y sellada que protege el interior: una sola mota de polvo puede estropear el disco. Por eso un disco duro nunca se abre.">Carcasa</div>
-          <div class="ficha" data-id="motor" data-info="Motor del eje que hace girar los platos a velocidad constante, normalmente 5.400 o 7.200 rpm. Cuantas más vueltas por minuto, antes llega el dato al cabezal.">Motor</div>
+          <div class="ficha" data-id="motor" data-info="Motor del eje que hace girar los platos a velocidad constante, normalmente 5.400 o 7.200 rpm. Cuantas más vueltas por minuto, antes llega el dato al cabezal.">Motor del eje</div>
           <div class="ficha" data-id="cabezal" data-info="Lee y escribe los datos magnetizando pequeñas zonas del plato (0 y 1). Hay uno por cada cara y nunca toca el plato: flota sobre él a una distancia mínima.">Cabezal</div>
           <div class="ficha" data-id="pista" data-info="Cada uno de los círculos concéntricos en que se divide la cara de un plato. Los datos se graban a lo largo de las pistas.">Pista</div>
           <div class="ficha" data-id="brazo" data-info="Brazo que sostiene los cabezales y los mueve desde el borde hasta el centro del plato para colocarlos sobre la pista donde está el dato. Lo mueve un electroimán.">Brazo actuador</div>
           <div class="ficha" data-id="sector" data-info="Trozo de una pista: es la cantidad mínima de datos que el disco lee o escribe de una vez. En los discos actuales, 4.096 bytes.">Sector</div>
+          <div class="ficha" data-id="iman" data-info="Electroimán (bobina e imán) que hace girar el brazo actuador para llevar los cabezales hasta la pista donde está el dato. Es muy rápido y preciso.">Imán del actuador</div>
         </div>
         <p class="resultado" aria-live="polite"></p>
         <div class="botones">
