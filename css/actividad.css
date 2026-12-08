@@ -17,3 +17,8 @@
 .botones { display: flex; gap: 8px; flex-wrap: wrap; }
 .botones button { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--acento); background: var(--acento); color: var(--tarjeta); cursor: pointer; }
 .botones button.secundario { background: transparent; color: var(--acento); }
+.ficha.fija { cursor: default; background: #e8f5e9; border-color: #2e7d32; color: #1b5e20; }
+.explicaciones { display: grid; gap: 8px; margin-top: 14px; }
+.explicacion { background: var(--tarjeta); border: 1px solid var(--borde); border-left: 4px solid #2e7d32; border-radius: 8px; padding: 8px 12px; font-size: .92rem; }
+.explicacion p { margin: 4px 0 0; }
+.explicacion.nueva { border-color: #2e7d32; box-shadow: 0 0 0 2px rgba(46,125,50,.18); }

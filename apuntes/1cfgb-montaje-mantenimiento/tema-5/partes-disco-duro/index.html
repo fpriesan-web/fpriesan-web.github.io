@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Partes del disco duro · Apuntes de clase</title>
+  <meta name="description" content="Actividad del Tema 5: arrastra cada parte del disco duro a su lugar y descubre para qué sirve.">
+  <link rel="stylesheet" href="/css/estilo.css?v=8">
+  <script src="/js/tema.js?v=1"></script>
+  <script src="/js/apuntes-mapa.js?v=13" defer></script>
+  <script src="/js/navegacion.js?v=1" defer></script>
+  <link rel="stylesheet" href="/css/actividad.css?v=4">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="/">Apuntes de clase</a>
+      <nav>
+        <a href="/#apuntes">Apuntes</a>
+        <a href="/recursos/">Recursos didácticos</a>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor">
+    <p class="miga"><a href="/">Inicio</a> / <a href="/apuntes/1cfgb-montaje-mantenimiento/">Montaje y mantenimiento de sistemas y componentes informáticos</a> / <a href="/apuntes/1cfgb-montaje-mantenimiento/tema-5/">Tema 5</a></p>
+    <span class="etiqueta">Actividad práctica</span>
+    <h1>Partes del disco duro</h1>
+    <p class="entradilla">Arrastra cada parte a su hueco en el dibujo del disco duro. En móvil o tableta también puedes tocar una parte y después tocar el hueco. Cuando aciertes, la parte se queda fija y aparece una explicación de su función.</p>
+    <div class="actividad">
+      <div class="lamina">
+        <img src="disco-duro.jpg" alt="Dibujo de un disco duro abierto con sus partes señaladas: platos, motor del eje, cabezal, brazo actuador, una pista, un sector, la carcasa y el conector SATA" width="1100" height="1223">
+          <div class="zona" data-id="disco" aria-label="Hueco vacío" style="left:26.943%;top:60.334%;width:16.0%;height:5.0%"></div>
+          <div class="zona" data-id="sata" aria-label="Hueco vacío" style="left:43.169%;top:92.600%;width:16.0%;height:5.0%"></div>
+          <div class="zona" data-id="carcasa" aria-label="Hueco vacío" style="left:83.500%;top:77.191%;width:16.0%;height:5.0%"></div>
+          <div class="zona" data-id="motor" aria-label="Hueco vacío" style="left:26.174%;top:19.828%;width:16.0%;height:5.0%"></div>
+          <div class="zona" data-id="cabezal" aria-label="Hueco vacío" style="left:24.775%;top:38.698%;width:16.0%;height:5.0%"></div>
+          <div class="zona" data-id="pista" aria-label="Hueco vacío" style="left:11.836%;top:5.173%;width:16.0%;height:5.0%"></div>
+          <div class="zona" data-id="brazo" aria-label="Hueco vacío" style="left:80.168%;top:34.043%;width:16.0%;height:5.0%"></div>
+          <div class="zona" data-id="sector" aria-label="Hueco vacío" style="left:65.200%;top:4.482%;width:16.0%;height:5.0%"></div>
+      </div>
+      <div class="panel">
+        <div class="banco" aria-label="Partes del disco duro">
+          <div class="ficha" data-id="disco" data-info="Plato de metal o cristal cubierto de material magnético donde se guardan los datos, por sus dos caras. Un disco duro puede tener varios platos, uno encima de otro.">Disco (plato)</div>
+          <div class="ficha" data-id="sata" data-info="Conector por el que el disco se comunica con la placa base (SATA III, 6 Gb/s). A su lado va el conector de alimentación SATA, que viene de la fuente.">SATA</div>
+          <div class="ficha" data-id="carcasa" data-info="Caja metálica cerrada y sellada que protege el interior: una sola mota de polvo puede estropear el disco. Por eso un disco duro nunca se abre.">Carcasa</div>
+          <div class="ficha" data-id="motor" data-info="Motor del eje que hace girar los platos a velocidad constante, normalmente 5.400 o 7.200 rpm. Cuantas más vueltas por minuto, antes llega el dato al cabezal.">Motor</div>
+          <div class="ficha" data-id="cabezal" data-info="Lee y escribe los datos magnetizando pequeñas zonas del plato (0 y 1). Hay uno por cada cara y nunca toca el plato: flota sobre él a una distancia mínima.">Cabezal</div>
+          <div class="ficha" data-id="pista" data-info="Cada uno de los círculos concéntricos en que se divide la cara de un plato. Los datos se graban a lo largo de las pistas.">Pista</div>
+          <div class="ficha" data-id="brazo" data-info="Brazo que sostiene los cabezales y los mueve desde el borde hasta el centro del plato para colocarlos sobre la pista donde está el dato. Lo mueve un electroimán.">Brazo actuador</div>
+          <div class="ficha" data-id="sector" data-info="Trozo de una pista: es la cantidad mínima de datos que el disco lee o escribe de una vez. En los discos actuales, 4.096 bytes.">Sector</div>
+        </div>
+        <p class="resultado" aria-live="polite"></p>
+        <div class="botones">
+          <button type="button" id="comprobar">Comprobar</button>
+          <button type="button" id="reiniciar" class="secundario">Reiniciar</button>
+        </div>
+        <div class="explicaciones" aria-live="polite"></div>
+      </div>
+    </div>
+    <script src="/js/arrastrar.js?v=2"></script>
+  </main>
+  <footer class="contenedor pie">Materiales de uso educativo.</footer>
+</body>
+</html>
