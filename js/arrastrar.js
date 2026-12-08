@@ -4,6 +4,8 @@
   const zonas = Array.from(document.querySelectorAll('.zona'));
   const resultado = document.querySelector('.resultado');
   const fichas = Array.from(banco.querySelectorAll('.ficha'));
+  // Opcional: si existe .explicaciones, al acertar se fija la ficha y se muestra su data-info
+  const explicaciones = document.querySelector('.explicaciones');
   let elegida = null;
 
   function barajar() {
@@ -11,11 +13,12 @@
   }
 
   function limpiarMarcas() {
-    zonas.forEach(z => z.classList.remove('bien', 'mal'));
+    zonas.forEach(z => { z.classList.remove('mal'); if (!z.querySelector('.fija')) z.classList.remove('bien'); });
     resultado.textContent = '';
   }
 
   function colocar(ficha, destino) {
+    if (destino.querySelector('.fija')) return;
     limpiarMarcas();
     if (destino.classList.contains('zona')) {
       const ocupante = destino.querySelector('.ficha');
@@ -26,6 +29,24 @@
       }
     }
     destino.appendChild(ficha);
+    if (explicaciones && destino.classList.contains('zona') && ficha.dataset.id === destino.dataset.id) acertar(ficha, destino);
+  }
+
+  function acertar(ficha, zona) {
+    ficha.classList.add('fija');
+    zona.classList.add('bien');
+    const previa = explicaciones.querySelector('.nueva');
+    if (previa) previa.classList.remove('nueva');
+    const caja = document.createElement('div');
+    caja.className = 'explicacion nueva';
+    const t = document.createElement('strong');
+    t.textContent = ficha.textContent;
+    const p = document.createElement('p');
+    p.textContent = ficha.dataset.info || '';
+    caja.append(t, p);
+    explicaciones.prepend(caja);
+    const fijas = zonas.filter(z => z.querySelector('.fija')).length;
+    resultado.textContent = fijas === zonas.length ? '¡Perfecto! Todos los componentes están en su sitio.' : `${fijas} de ${zonas.length} colocados`;
   }
 
   function elegir(ficha) {
@@ -42,7 +63,7 @@
   let arrastre = null;
   document.addEventListener('pointerdown', e => {
     const ficha = e.target.closest('.ficha');
-    if (!ficha || e.button > 0) return;
+    if (!ficha || e.button > 0 || ficha.classList.contains('fija')) return;
     e.preventDefault();
     const r = ficha.getBoundingClientRect();
     arrastre = { ficha, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, movido: false, sobre: null };
@@ -110,7 +131,9 @@
   document.getElementById('reiniciar').addEventListener('click', () => {
     limpiarMarcas();
     if (elegida) elegir(elegida);
-    fichas.forEach(f => banco.appendChild(f));
+    fichas.forEach(f => { f.classList.remove('fija'); banco.appendChild(f); });
+    zonas.forEach(z => z.classList.remove('bien'));
+    if (explicaciones) explicaciones.innerHTML = '';
     barajar();
   });
 
