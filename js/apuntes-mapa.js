@@ -30,7 +30,16 @@ window.MAPA_APUNTES = [
     ]
   },
   { slug: '2cfgb-proyecto-intermodular', curso: '2º CFGB', titulo: 'Proyecto Intermodular de Aprendizaje Colaborativo', temas: [] },
-  { slug: '2smr-digitalizacion', curso: '2º SMR', titulo: 'Digitalización aplicada a los sistemas productivos', temas: [] },
+  {
+    slug: '2smr-digitalizacion', curso: '2º SMR',
+    titulo: 'Digitalización aplicada a los sistemas productivos',
+    temas: [
+      { slug: 'tema-1', num: 1, titulo: 'Economía lineal y circular en el sector informático', materiales: [
+        { slug: 'economia-lineal-circular', tipo: 'Apuntes', titulo: 'Economía lineal y circular en el sector informático' },
+        { slug: 'actividades-caso-practico', tipo: 'Actividades', titulo: 'Actividades y caso práctico' }
+      ] }
+    ]
+  },
   {
     slug: '2smr-sostenibilidad', curso: '2º SMR',
     titulo: 'Sostenibilidad aplicada al sistema productivo',
