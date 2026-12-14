@@ -35,7 +35,8 @@ window.MAPA_APUNTES = [
     titulo: 'Digitalización aplicada a los sistemas productivos',
     temas: [
       { slug: 'tema-1', num: 1, titulo: 'Economía lineal y circular en el sector informático', materiales: [
-        { slug: 'economia-lineal-circular', tipo: 'Apuntes', titulo: 'Economía lineal y circular en el sector informático' }
+        { slug: 'economia-lineal-circular', tipo: 'Apuntes', titulo: 'Economía lineal y circular en el sector informático' },
+        { slug: 'actividades-caso-practico', tipo: 'Actividades', titulo: 'Actividades y caso práctico' }
       ] }
     ]
   },
